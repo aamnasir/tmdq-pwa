@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Generator Ikon TMDQ</title>
+    </head>
+    <body>
+        <h2>Klik kanan gambar → Save As</h2>
+        <canvas id="c192" width="192" height="192"></canvas>
+        <canvas id="c512" width="512" height="512"></canvas>
+        <script>
+            function drawIcon(canvas) {
+                const ctx = canvas.getContext("2d"),
+                    s = canvas.width;
+                // Background
+                const g = ctx.createLinearGradient(0, 0, s, s);
+                g.addColorStop(0, "#0D4B38");
+                g.addColorStop(1, "#1A7A5E");
+                ctx.fillStyle = g;
+                // Rounded rect
+                const r = s * 0.18;
+                ctx.beginPath();
+                ctx.moveTo(r, 0);
+                ctx.lineTo(s - r, 0);
+                ctx.quadraticCurveTo(s, 0, s, r);
+                ctx.lineTo(s, s - r);
+                ctx.quadraticCurveTo(s, s, s - r, s);
+                ctx.lineTo(r, s);
+                ctx.quadraticCurveTo(0, s, 0, s - r);
+                ctx.lineTo(0, r);
+                ctx.quadraticCurveTo(0, 0, r, 0);
+                ctx.closePath();
+                ctx.fill();
+                // Dekorasi bintang
+                ctx.fillStyle = "rgba(200,164,78,0.1)";
+                ctx.beginPath();
+                for (let i = 0; i < 16; i++) {
+                    const rad = i % 2 === 0 ? s * 0.4 : s * 0.18;
+                    const a = (Math.PI * i) / 8 - Math.PI / 2;
+                    const x = s / 2 + Math.cos(a) * rad;
+                    const y = s / 2 + Math.sin(a) * rad;
+                    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.fill();
+                // Masjid
+                ctx.fillStyle = "#C8A44E";
+                ctx.beginPath();
+                ctx.arc(s * 0.5, s * 0.38, s * 0.16, Math.PI, 0);
+                ctx.fill();
+                ctx.fillRect(s * 0.34, s * 0.38, s * 0.32, s * 0.22);
+                ctx.fillStyle = "#0D4B38";
+                ctx.beginPath();
+                ctx.arc(s * 0.5, s * 0.52, s * 0.07, Math.PI, 0);
+                ctx.rect(s * 0.43, s * 0.52, s * 0.14, s * 0.08);
+                ctx.fill();
+                ctx.fillStyle = "#C8A44E";
+                ctx.fillRect(s * 0.2, s * 0.32, s * 0.06, s * 0.28);
+                ctx.fillRect(s * 0.74, s * 0.32, s * 0.06, s * 0.28);
+                ctx.beginPath();
+                ctx.arc(s * 0.23, s * 0.32, s * 0.04, Math.PI, 0);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(s * 0.77, s * 0.32, s * 0.04, Math.PI, 0);
+                ctx.fill();
+                // Bulan sabit
+                ctx.beginPath();
+                ctx.arc(s * 0.5, s * 0.25, s * 0.05, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#0D4B38";
+                ctx.beginPath();
+                ctx.arc(s * 0.53, s * 0.24, s * 0.045, 0, Math.PI * 2);
+                ctx.fill();
+                // Teks
+                if (s >= 192) {
+                    ctx.fillStyle = "#C8A44E";
+                    ctx.font = `bold ${Math.round(s * 0.065)}px sans-serif`;
+                    ctx.textAlign = "center";
+                    ctx.fillText("TMDQ", s * 0.5, s * 0.82);
+                }
+            }
+            drawIcon(document.getElementById("c192"));
+            drawIcon(document.getElementById("c512"));
+            // Auto download
+            ["c192", "c512"].forEach((id) => {
+                const a = document.createElement("a");
+                a.download = id.replace("c", "icon-") + ".png";
+                a.href = document.getElementById(id).toDataURL("image/png");
+                a.click();
+            });
+        </script>
+    </body>
+</html>

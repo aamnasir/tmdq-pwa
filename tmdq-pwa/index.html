@@ -1,0 +1,2535 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Tahfizh Mutiara Darul Quran — Sistem Informasi Terpadu</title>
+
+        <!-- PWA Meta -->
+        <meta name="theme-color" content="#0D4B38" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta
+            name="apple-mobile-web-app-status-bar-style"
+            content="black-translucent"
+        />
+        <meta name="apple-mobile-web-app-title" content="TMDQ" />
+        <meta
+            name="description"
+            content="Sistem Informasi Terpadu Pesantren Tahfizh Mutiara Darul Quran"
+        />
+        <link rel="manifest" href="manifest.json" />
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: {
+                                50: "#E8F5F0",
+                                100: "#D1EBE1",
+                                200: "#A3D7C3",
+                                300: "#75C3A5",
+                                400: "#47AF87",
+                                500: "#1A7A5E",
+                                600: "#14624B",
+                                700: "#0D4B38",
+                                800: "#073325",
+                                900: "#021C12",
+                            },
+                            gold: {
+                                50: "#FDF8ED",
+                                100: "#FBF1DB",
+                                200: "#F7E3B7",
+                                300: "#F3D593",
+                                400: "#EFC76F",
+                                500: "#C8A44E",
+                                600: "#A8873F",
+                                700: "#886A30",
+                                800: "#684D21",
+                                900: "#483012",
+                            },
+                            cream: {
+                                50: "#FDFBF7",
+                                100: "#F5F0E8",
+                                200: "#EDE5D6",
+                                300: "#E0D4BF",
+                                400: "#D3C3A8",
+                            },
+                        },
+                        fontFamily: {
+                            display: ["Playfair Display", "serif"],
+                            sans: ["Plus Jakarta Sans", "sans-serif"],
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            * {
+                font-family: "Plus Jakarta Sans", sans-serif;
+            }
+            h1,
+            h2,
+            h3,
+            .font-display {
+                font-family: "Playfair Display", serif;
+            }
+            ::-webkit-scrollbar {
+                width: 6px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #f5f0e8;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #1a7a5e;
+                border-radius: 3px;
+            }
+            .islamic-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23C8A44E' stroke-width='0.5' opacity='0.15'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='%23C8A44E' stroke-width='0.3' opacity='0.1'/%3E%3C/svg%3E");
+            }
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(24px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(100%);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @keyframes pulse-gold {
+                0%,
+                100% {
+                    box-shadow: 0 0 0 0 rgba(200, 164, 78, 0.4);
+                }
+                50% {
+                    box-shadow: 0 0 0 12px rgba(200, 164, 78, 0);
+                }
+            }
+            @keyframes spin-slow {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            @keyframes splash-out {
+                0% {
+                    opacity: 1;
+                }
+                100% {
+                    opacity: 0;
+                    pointer-events: none;
+                }
+            }
+            .anim-fiu {
+                animation: fadeInUp 0.5s ease-out both;
+            }
+            .anim-fi {
+                animation: fadeIn 0.4s ease-out both;
+            }
+            .anim-su {
+                animation: slideUp 0.4s ease-out both;
+            }
+            .pulse-gold {
+                animation: pulse-gold 2s infinite;
+            }
+            .spin-slow {
+                animation: spin-slow 8s linear infinite;
+            }
+            .d1 {
+                animation-delay: 0.1s;
+            }
+            .d2 {
+                animation-delay: 0.2s;
+            }
+            .d3 {
+                animation-delay: 0.3s;
+            }
+            .d4 {
+                animation-delay: 0.4s;
+            }
+            .d5 {
+                animation-delay: 0.5s;
+            }
+            .nav-item {
+                transition: all 0.2s ease;
+                position: relative;
+            }
+            .nav-item::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 3px;
+                background: transparent;
+                border-radius: 0 3px 3px 0;
+                transition: background 0.2s;
+            }
+            .nav-item:hover {
+                background: rgba(26, 122, 94, 0.08);
+            }
+            .nav-item.active {
+                background: rgba(26, 122, 94, 0.12);
+                color: #0d4b38;
+                font-weight: 600;
+            }
+            .nav-item.active::before {
+                background: #c8a44e;
+            }
+            .card-hover {
+                transition:
+                    transform 0.25s ease,
+                    box-shadow 0.25s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 40px rgba(13, 75, 56, 0.12);
+            }
+            .juz-cell {
+                transition: all 0.2s ease;
+                cursor: pointer;
+            }
+            .juz-cell:hover {
+                transform: scale(1.12);
+                z-index: 2;
+            }
+            .juz-cell.selesai {
+                background: #1a7a5e;
+                color: #fff;
+            }
+            .juz-cell.proses {
+                background: #c8a44e;
+                color: #fff;
+            }
+            .juz-cell.belum {
+                background: #ede5d6;
+                color: #886a30;
+            }
+            .toast {
+                animation: fadeInUp 0.35s ease-out both;
+            }
+            .toast.hiding {
+                animation: fadeIn 0.25s ease-in reverse both;
+            }
+            .modal-overlay {
+                animation: fadeIn 0.2s ease-out;
+            }
+            .modal-content {
+                animation: fadeInUp 0.3s ease-out;
+            }
+            .progress-fill {
+                transition: width 0.8s ease-out;
+            }
+            .login-bg {
+                background: linear-gradient(
+                    135deg,
+                    #021c12 0%,
+                    #0d4b38 40%,
+                    #14624b 70%,
+                    #1a7a5e 100%
+                );
+            }
+            #splashScreen {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                background: linear-gradient(135deg, #021c12, #0d4b38 50%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                animation: splash-out 2s ease-out 1.5s forwards;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation-duration: 0.01ms !important;
+                    transition-duration: 0.01ms !important;
+                }
+            }
+            @media (max-width: 1024px) {
+                .sidebar {
+                    transform: translateX(-100%);
+                    position: fixed !important;
+                    z-index: 50;
+                }
+                .sidebar.open {
+                    transform: translateX(0);
+                }
+            }
+        </style>
+    </head>
+    <body class="bg-cream-100 text-primary-900 min-h-screen">
+        <!-- Splash -->
+        <div id="splashScreen" class="islamic-pattern">
+            <div class="relative">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div
+                        class="w-32 h-32 border-2 border-gold-400/20 rounded-full spin-slow"
+                    ></div>
+                </div>
+                <div
+                    class="w-28 h-28 rounded-3xl bg-gold-500/20 backdrop-blur-sm border border-gold-400/30 flex items-center justify-center pulse-gold relative z-10"
+                >
+                    <i class="fas fa-mosque text-5xl text-gold-400"></i>
+                </div>
+            </div>
+            <h1 class="font-display text-2xl text-white font-bold mt-6">
+                Tahfizh Mutiara
+            </h1>
+            <p class="text-gold-300 font-display text-lg mt-1">Darul Quran</p>
+        </div>
+
+        <!-- Offline Bar -->
+        <div
+            id="offlineBar"
+            class="hidden fixed top-0 left-0 right-0 z-[90] bg-red-600 text-white text-center py-2 text-sm font-medium z-50"
+        >
+            <i class="fas fa-wifi mr-2"></i> Anda sedang offline — Data
+            tersimpan secara lokal
+        </div>
+
+        <!-- Install Banner -->
+        <div
+            id="installBanner"
+            class="hidden fixed bottom-0 left-0 right-0 z-[80] p-4"
+        >
+            <div
+                class="max-w-lg mx-auto bg-white rounded-2xl shadow-2xl border border-cream-200 p-4 flex items-center gap-4 anim-su"
+            >
+                <div
+                    class="w-12 h-12 rounded-xl bg-primary-700 flex items-center justify-center flex-shrink-0"
+                >
+                    <i class="fas fa-mosque text-gold-400 text-lg"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-semibold text-sm text-primary-800">
+                        Install Aplikasi TMDQ
+                    </p>
+                    <p class="text-xs text-primary-400">
+                        Akses cepat dari home screen
+                    </p>
+                </div>
+                <button
+                    onclick="installPWA()"
+                    class="bg-primary-600 hover:bg-primary-700 text-white font-semibold px-4 py-2 rounded-xl text-sm transition-colors whitespace-nowrap"
+                >
+                    Install
+                </button>
+                <button
+                    onclick="dismissInstall()"
+                    class="text-primary-300 hover:text-primary-500 transition-colors"
+                    aria-label="Tutup"
+                >
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div
+            id="toastContainer"
+            class="fixed top-4 right-4 z-[100] flex flex-col gap-2"
+            aria-live="polite"
+        ></div>
+
+        <!-- LOGIN -->
+        <div
+            id="loginPage"
+            class="login-bg min-h-screen flex items-center justify-center islamic-pattern relative"
+        >
+            <div
+                class="absolute inset-0 bg-gradient-to-br from-primary-900/60 via-transparent to-primary-800/40"
+            ></div>
+            <div class="relative z-10 w-full max-w-md px-4 anim-fiu">
+                <div class="text-center mb-8">
+                    <div
+                        class="w-24 h-24 mx-auto mb-4 rounded-2xl bg-gold-500/20 backdrop-blur-sm border border-gold-400/30 flex items-center justify-center pulse-gold"
+                    >
+                        <i class="fas fa-mosque text-4xl text-gold-400"></i>
+                    </div>
+                    <h1 class="font-display text-3xl text-white font-bold mb-1">
+                        Tahfizh Mutiara
+                    </h1>
+                    <p class="text-gold-300 font-display text-lg">
+                        Darul Quran
+                    </p>
+                    <p class="text-primary-200 text-sm mt-2">
+                        Sistem Informasi Terpadu Pesantren
+                    </p>
+                </div>
+                <div
+                    class="bg-white/10 backdrop-blur-xl rounded-2xl p-8 border border-white/20 shadow-2xl"
+                >
+                    <div class="mb-5">
+                        <label
+                            class="block text-primary-100 text-sm font-medium mb-2"
+                            >Masuk Sebagai</label
+                        >
+                        <div class="grid grid-cols-2 gap-2" id="roleSelector">
+                            <button
+                                onclick="selectRole('admin')"
+                                class="role-btn active-role rounded-xl py-3 px-3 text-sm font-semibold transition-all border-2 border-transparent flex flex-col items-center gap-1"
+                                data-role="admin"
+                            >
+                                <i class="fas fa-user-shield text-lg"></i> Admin
+                            </button>
+                            <button
+                                onclick="selectRole('guru')"
+                                class="role-btn rounded-xl py-3 px-3 text-sm font-semibold transition-all border-2 border-transparent flex flex-col items-center gap-1"
+                                data-role="guru"
+                            >
+                                <i
+                                    class="fas fa-chalkboard-teacher text-lg"
+                                ></i>
+                                Guru
+                            </button>
+                            <button
+                                onclick="selectRole('orangtua')"
+                                class="role-btn rounded-xl py-3 px-3 text-sm font-semibold transition-all border-2 border-transparent flex flex-col items-center gap-1"
+                                data-role="orangtua"
+                            >
+                                <i class="fas fa-users text-lg"></i> Orang Tua
+                            </button>
+                            <button
+                                onclick="selectRole('santri')"
+                                class="role-btn rounded-xl py-3 px-3 text-sm font-semibold transition-all border-2 border-transparent flex flex-col items-center gap-1"
+                                data-role="santri"
+                            >
+                                <i class="fas fa-book-quran text-lg"></i> Santri
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label
+                            class="block text-primary-100 text-sm font-medium mb-2"
+                            >Email / Username</label
+                        ><input
+                            id="loginEmail"
+                            type="text"
+                            value="admin"
+                            class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/30"
+                            placeholder="Masukkan email atau username"
+                        />
+                    </div>
+                    <div class="mb-6">
+                        <label
+                            class="block text-primary-100 text-sm font-medium mb-2"
+                            >Kata Sandi</label
+                        >
+                        <div class="relative">
+                            <input
+                                id="loginPassword"
+                                type="password"
+                                value="admin"
+                                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/30"
+                                placeholder="Masukkan kata sandi"
+                            /><button
+                                onclick="togglePw()"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-gold-300"
+                                aria-label="Tampilkan sandi"
+                            >
+                                <i id="eyeIcon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button
+                        onclick="handleLogin()"
+                        class="w-full bg-gold-500 hover:bg-gold-600 text-primary-900 font-bold py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-gold-500/30 active:scale-[0.98]"
+                    >
+                        Masuk <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <p class="text-center text-primary-200 text-xs mt-4">
+                        Demo: gunakan username &amp; password apapun
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- APP -->
+        <div id="appPage" class="hidden min-h-screen flex">
+            <aside
+                id="sidebar"
+                class="sidebar w-64 bg-white border-r border-cream-300 flex flex-col fixed top-0 left-0 h-full z-40 transition-transform duration-300"
+            >
+                <div class="p-5 border-b border-cream-200">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-primary-700 flex items-center justify-center"
+                        >
+                            <i class="fas fa-mosque text-gold-400"></i>
+                        </div>
+                        <div>
+                            <h2
+                                class="font-display text-sm font-bold text-primary-800 leading-tight"
+                            >
+                                Mutiara Darul Quran
+                            </h2>
+                            <p class="text-[10px] text-primary-400 font-medium">
+                                SISTEM INFORMASI TERPADU
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <nav class="flex-1 py-3 overflow-y-auto" id="sidebarNav"></nav>
+                <div class="p-4 border-t border-cream-200">
+                    <div
+                        id="pwaStatus"
+                        class="mb-3 p-2 rounded-lg bg-cream-50 text-xs text-primary-500 flex items-center gap-2"
+                    >
+                        <i class="fas fa-wifi text-primary-300"></i
+                        ><span id="pwaStatusText">Online</span>
+                    </div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div
+                            id="userAvatar"
+                            class="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-sm"
+                        ></div>
+                        <div class="flex-1 min-w-0">
+                            <p
+                                id="userName"
+                                class="text-sm font-semibold text-primary-800 truncate"
+                            ></p>
+                            <p
+                                id="userRole"
+                                class="text-[11px] text-primary-400"
+                            ></p>
+                        </div>
+                    </div>
+                    <button
+                        onclick="handleLogout()"
+                        class="w-full flex items-center gap-2 text-sm text-red-500 hover:bg-red-50 rounded-lg px-3 py-2 transition-colors"
+                    >
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </button>
+                </div>
+            </aside>
+            <main class="flex-1 ml-0 lg:ml-64 min-h-screen">
+                <header
+                    class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-cream-200 px-4 lg:px-8 py-3"
+                >
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <button
+                                onclick="toggleSidebar()"
+                                class="lg:hidden w-9 h-9 rounded-lg bg-cream-100 flex items-center justify-center text-primary-600 hover:bg-cream-200"
+                                aria-label="Menu"
+                            >
+                                <i class="fas fa-bars"></i>
+                            </button>
+                            <div>
+                                <h1
+                                    id="pageTitle"
+                                    class="font-display text-xl font-bold text-primary-800"
+                                ></h1>
+                                <p
+                                    id="pageSubtitle"
+                                    class="text-xs text-primary-400"
+                                ></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button
+                                id="headerInstallBtn"
+                                onclick="installPWA()"
+                                class="hidden bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors items-center gap-1.5"
+                            >
+                                <i class="fas fa-download"></i
+                                ><span class="hidden sm:inline">Install</span>
+                            </button>
+                            <div class="relative">
+                                <button
+                                    onclick="toggleNotifPanel()"
+                                    class="w-9 h-9 rounded-lg bg-cream-100 flex items-center justify-center text-primary-600 hover:bg-cream-200 relative"
+                                    aria-label="Notifikasi"
+                                >
+                                    <i class="fas fa-bell"></i
+                                    ><span
+                                        id="notifBadge"
+                                        class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center"
+                                        >3</span
+                                    >
+                                </button>
+                                <div
+                                    id="notifPanel"
+                                    class="hidden absolute right-0 top-12 w-80 bg-white rounded-xl shadow-2xl border border-cream-200 overflow-hidden z-50"
+                                >
+                                    <div
+                                        class="p-4 border-b border-cream-100 flex items-center justify-between"
+                                    >
+                                        <h3 class="font-semibold text-sm">
+                                            Notifikasi
+                                        </h3>
+                                        <button
+                                            onclick="clearNotifs()"
+                                            class="text-xs text-primary-500 hover:text-primary-700"
+                                        >
+                                            Tandai semua dibaca
+                                        </button>
+                                    </div>
+                                    <div
+                                        id="notifList"
+                                        class="max-h-72 overflow-y-auto"
+                                    ></div>
+                                </div>
+                            </div>
+                            <div class="hidden sm:block text-right">
+                                <p
+                                    class="text-xs text-primary-400"
+                                    id="currentDate"
+                                ></p>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                <div id="pageContent" class="p-4 lg:p-8"></div>
+            </main>
+        </div>
+
+        <!-- Modal -->
+        <div
+            id="modalOverlay"
+            class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+        >
+            <div
+                class="absolute inset-0 bg-primary-900/50 backdrop-blur-sm modal-overlay"
+                onclick="closeModal()"
+            ></div>
+            <div
+                class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto modal-content"
+                id="modalBody"
+            ></div>
+        </div>
+
+        <script>
+            // ============================================================
+            // PWA: SERVICE WORKER REGISTRATION
+            // ============================================================
+            if ("serviceWorker" in navigator) {
+                window.addEventListener("load", () => {
+                    navigator.serviceWorker
+                        .register("sw.js")
+                        .then((reg) => {
+                            console.log("SW terdaftar:", reg.scope);
+                            reg.addEventListener("updatefound", () => {
+                                const nw = reg.installing;
+                                nw.addEventListener("statechange", () => {
+                                    if (
+                                        nw.state === "activated" &&
+                                        navigator.serviceWorker.controller
+                                    ) {
+                                        showToast(
+                                            "Versi baru tersedia! Muat ulang halaman.",
+                                            "info",
+                                        );
+                                    }
+                                });
+                            });
+                        })
+                        .catch((err) => console.log("SW gagal:", err));
+                });
+            }
+
+            // PWA: Install Prompt
+            let deferredPrompt = null;
+            window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                setTimeout(() => {
+                    if (
+                        deferredPrompt &&
+                        !localStorage.getItem("tmdq_install_dismissed")
+                    ) {
+                        document
+                            .getElementById("installBanner")
+                            ?.classList.remove("hidden");
+                    }
+                    const hb = document.getElementById("headerInstallBtn");
+                    if (hb) {
+                        hb.classList.remove("hidden");
+                        hb.classList.add("flex");
+                    }
+                }, 3000);
+            });
+            window.addEventListener("appinstalled", () => {
+                deferredPrompt = null;
+                document
+                    .getElementById("installBanner")
+                    ?.classList.add("hidden");
+                showToast("Aplikasi berhasil diinstall!", "success");
+            });
+            function installPWA() {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((r) => {
+                        deferredPrompt = null;
+                        document
+                            .getElementById("installBanner")
+                            ?.classList.add("hidden");
+                    });
+                } else {
+                    showToast(
+                        'Gunakan menu "Add to Home Screen" di browser',
+                        "info",
+                    );
+                }
+            }
+            function dismissInstall() {
+                document
+                    .getElementById("installBanner")
+                    ?.classList.add("hidden");
+                localStorage.setItem("tmdq_install_dismissed", Date.now());
+            }
+
+            // Online/Offline
+            function updateOnlineStatus() {
+                const bar = document.getElementById("offlineBar");
+                const st = document.getElementById("pwaStatusText");
+                const se = document.getElementById("pwaStatus");
+                if (navigator.onLine) {
+                    if (bar) bar.classList.add("hidden");
+                    if (st) st.textContent = "Online";
+                    if (se)
+                        se.innerHTML =
+                            '<i class="fas fa-wifi text-primary-300"></i><span>Online</span>';
+                } else {
+                    if (bar) bar.classList.remove("hidden");
+                    if (st) st.textContent = "Offline — Data lokal";
+                    if (se)
+                        se.innerHTML =
+                            '<i class="fas fa-wifi-slash text-red-400"></i><span class="text-red-500">Offline</span>';
+                }
+            }
+            window.addEventListener("online", () => {
+                updateOnlineStatus();
+                showToast("Koneksi internet kembali tersedia", "success");
+            });
+            window.addEventListener("offline", () => {
+                updateOnlineStatus();
+                showToast(
+                    "Anda sedang offline. Data tersimpan lokal.",
+                    "warning",
+                );
+            });
+
+            // LocalStorage persistence
+            const STORE_KEY = "tmdq_data";
+            function saveData() {
+                try {
+                    localStorage.setItem(
+                        STORE_KEY,
+                        JSON.stringify({
+                            santri: DATA.santri,
+                            guru: DATA.guru,
+                            orangTua: DATA.orangTua,
+                            pengumuman: DATA.pengumuman,
+                            notifikasi: DATA.notifikasi,
+                        }),
+                    );
+                } catch (e) {}
+            }
+            function loadData() {
+                try {
+                    const s = localStorage.getItem(STORE_KEY);
+                    if (s) {
+                        const p = JSON.parse(s);
+                        if (p.santri) DATA.santri = p.santri;
+                        if (p.guru) DATA.guru = p.guru;
+                        if (p.orangTua) DATA.orangTua = p.orangTua;
+                        if (p.pengumuman) DATA.pengumuman = p.pengumuman;
+                        if (p.notifikasi) DATA.notifikasi = p.notifikasi;
+                    }
+                } catch (e) {}
+            }
+            function autoSave() {
+                clearTimeout(autoSave._t);
+                autoSave._t = setTimeout(saveData, 800);
+            }
+
+            // ============================================================
+            // DATA
+            // ============================================================
+            function genHafalan(n) {
+                const r = [];
+                for (let i = 1; i <= 30; i++) {
+                    if (i <= n)
+                        r.push({
+                            juz: i,
+                            status: "selesai",
+                            nilai: Math.floor(Math.random() * 15) + 86,
+                            tanggalSelesai: `2024-${String(Math.floor(Math.random() * 12) + 1).padStart(2, "0")}-${String(Math.floor(Math.random() * 28) + 1).padStart(2, "0")}`,
+                        });
+                    else if (i <= n + 2)
+                        r.push({
+                            juz: i,
+                            status: "proses",
+                            nilai: null,
+                            tanggalSelesai: null,
+                        });
+                    else
+                        r.push({
+                            juz: i,
+                            status: "belum",
+                            nilai: null,
+                            tanggalSelesai: null,
+                        });
+                }
+                return r;
+            }
+            const DATA = {
+                santri: [
+                    {
+                        id: 1,
+                        nama: "Ahmad Fauzan R.",
+                        kelas: "Tahfidz 3",
+                        jmlJuz: 18,
+                        guruId: 1,
+                        ortuId: 1,
+                        status: "aktif",
+                        nis: "TMDQ-2024-001",
+                        tanggalMasuk: "2022-07-15",
+                        jenjang: "Tsanawiyah",
+                        hafalan: genHafalan(18),
+                    },
+                    {
+                        id: 2,
+                        nama: "Muhammad Rizki A.",
+                        kelas: "Tahfidz 2",
+                        jmlJuz: 12,
+                        guruId: 2,
+                        ortuId: 2,
+                        status: "aktif",
+                        nis: "TMDQ-2024-002",
+                        tanggalMasuk: "2023-01-10",
+                        jenjang: "Tsanawiyah",
+                        hafalan: genHafalan(12),
+                    },
+                    {
+                        id: 3,
+                        nama: "Fatimah Az-Zahra",
+                        kelas: "Tahfidz 3",
+                        jmlJuz: 24,
+                        guruId: 1,
+                        ortuId: 3,
+                        status: "aktif",
+                        nis: "TMDQ-2024-003",
+                        tanggalMasuk: "2021-09-01",
+                        jenjang: "Aliyah",
+                        hafalan: genHafalan(24),
+                    },
+                    {
+                        id: 4,
+                        nama: "Abdullah Syafiq",
+                        kelas: "Tahfidz 1",
+                        jmlJuz: 5,
+                        guruId: 3,
+                        ortuId: 4,
+                        status: "aktif",
+                        nis: "TMDQ-2024-004",
+                        tanggalMasuk: "2024-01-15",
+                        jenjang: "Tsanawiyah",
+                        hafalan: genHafalan(5),
+                    },
+                    {
+                        id: 5,
+                        nama: "Siti Khadijah",
+                        kelas: "Tahfidz 2",
+                        jmlJuz: 15,
+                        guruId: 2,
+                        ortuId: 5,
+                        status: "aktif",
+                        nis: "TMDQ-2024-005",
+                        tanggalMasuk: "2023-07-20",
+                        jenjang: "Aliyah",
+                        hafalan: genHafalan(15),
+                    },
+                    {
+                        id: 6,
+                        nama: "Umar Faruq H.",
+                        kelas: "Tahfidz 1",
+                        jmlJuz: 3,
+                        guruId: 3,
+                        ortuId: 6,
+                        status: "aktif",
+                        nis: "TMDQ-2024-006",
+                        tanggalMasuk: "2024-07-01",
+                        jenjang: "Tsanawiyah",
+                        hafalan: genHafalan(3),
+                    },
+                    {
+                        id: 7,
+                        nama: "Aisyah Rahmawati",
+                        kelas: "Tahfidz 3",
+                        jmlJuz: 21,
+                        guruId: 1,
+                        ortuId: 7,
+                        status: "aktif",
+                        nis: "TMDQ-2024-007",
+                        tanggalMasuk: "2021-07-15",
+                        jenjang: "Aliyah",
+                        hafalan: genHafalan(21),
+                    },
+                    {
+                        id: 8,
+                        nama: "Bilal Ibrahim",
+                        kelas: "Tahfidz 2",
+                        jmlJuz: 10,
+                        guruId: 2,
+                        ortuId: 8,
+                        status: "cuti",
+                        nis: "TMDQ-2024-008",
+                        tanggalMasuk: "2023-01-10",
+                        jenjang: "Tsanawiyah",
+                        hafalan: genHafalan(10),
+                    },
+                    {
+                        id: 9,
+                        nama: "Zainab Putri S.",
+                        kelas: "Tahfidz 1",
+                        jmlJuz: 7,
+                        guruId: 3,
+                        ortuId: 9,
+                        status: "aktif",
+                        nis: "TMDQ-2024-009",
+                        tanggalMasuk: "2024-03-05",
+                        jenjang: "Tsanawiyah",
+                        hafalan: genHafalan(7),
+                    },
+                    {
+                        id: 10,
+                        nama: "Hasan Abdillah",
+                        kelas: "Tahfidz 3",
+                        jmlJuz: 27,
+                        guruId: 1,
+                        ortuId: 10,
+                        status: "aktif",
+                        nis: "TMDQ-2024-010",
+                        tanggalMasuk: "2020-09-01",
+                        jenjang: "Aliyah",
+                        hafalan: genHafalan(27),
+                    },
+                    {
+                        id: 11,
+                        nama: "Nur Hidayah",
+                        kelas: "Tahfidz 2",
+                        jmlJuz: 14,
+                        guruId: 2,
+                        ortuId: 11,
+                        status: "aktif",
+                        nis: "TMDQ-2024-011",
+                        tanggalMasuk: "2023-07-20",
+                        jenjang: "Aliyah",
+                        hafalan: genHafalan(14),
+                    },
+                    {
+                        id: 12,
+                        nama: "Yusuf Habibi",
+                        kelas: "Tahfidz 1",
+                        jmlJuz: 2,
+                        guruId: 3,
+                        ortuId: 12,
+                        status: "aktif",
+                        nis: "TMDQ-2024-012",
+                        tanggalMasuk: "2024-08-01",
+                        jenjang: "Tsanawiyah",
+                        hafalan: genHafalan(2),
+                    },
+                ],
+                guru: [
+                    {
+                        id: 1,
+                        nama: "Ustadz Hasan Basri, Lc.",
+                        spesialisasi: "Juz 1-10",
+                        telepon: "0812-3456-7890",
+                        email: "hasan.b@tmdq.sch.id",
+                        foto: "UHB",
+                        kelasWali: "Tahfidz 3",
+                    },
+                    {
+                        id: 2,
+                        nama: "Ustadzah Nurjannah, S.Ag",
+                        spesialisasi: "Juz 11-20",
+                        telepon: "0813-4567-8901",
+                        email: "nurjannah@tmdq.sch.id",
+                        foto: "UNJ",
+                        kelasWali: "Tahfidz 2",
+                    },
+                    {
+                        id: 3,
+                        nama: "Ustadz Ahmad Dahlan, M.Pd",
+                        spesialisasi: "Juz 21-30",
+                        telepon: "0814-5678-9012",
+                        email: "ahmad.d@tmdq.sch.id",
+                        foto: "UAD",
+                        kelasWali: "Tahfidz 1",
+                    },
+                ],
+                orangTua: [
+                    {
+                        id: 1,
+                        nama: "H. Abdul Fauzi",
+                        santriId: 1,
+                        telepon: "0821-1111-1111",
+                        email: "fauzi@email.com",
+                        alamat: "Jl. Mawar No.12, Bogor",
+                    },
+                    {
+                        id: 2,
+                        nama: "Hj. Siti Aminah",
+                        santriId: 2,
+                        telepon: "0822-2222-2222",
+                        email: "aminah@email.com",
+                        alamat: "Jl. Melati No.5, Depok",
+                    },
+                    {
+                        id: 3,
+                        nama: "Drs. Rahmat Hidayat",
+                        santriId: 3,
+                        telepon: "0823-3333-3333",
+                        email: "rahmat@email.com",
+                        alamat: "Jl. Dahlia No.8, Jakarta",
+                    },
+                    {
+                        id: 4,
+                        nama: "H. Syafiq Rahman",
+                        santriId: 4,
+                        telepon: "0824-4444-4444",
+                        email: "syafiq@email.com",
+                        alamat: "Jl. Kenanga No.3, Bekasi",
+                    },
+                    {
+                        id: 5,
+                        nama: "Hj. Yunita Sari",
+                        santriId: 5,
+                        telepon: "0825-5555-5555",
+                        email: "yunita@email.com",
+                        alamat: "Jl. Anggrek No.7, Tangerang",
+                    },
+                    {
+                        id: 6,
+                        nama: "Umar Hakim",
+                        santriId: 6,
+                        telepon: "0826-6666-6666",
+                        email: "umar.h@email.com",
+                        alamat: "Jl. Cempaka No.15, Bogor",
+                    },
+                    {
+                        id: 7,
+                        nama: "H. Irfan Maulana",
+                        santriId: 7,
+                        telepon: "0827-7777-7777",
+                        email: "irfan@email.com",
+                        alamat: "Jl. Teratai No.22, Depok",
+                    },
+                    {
+                        id: 8,
+                        nama: "Hj. Raudlatul Jannah",
+                        santriId: 8,
+                        telepon: "0828-8888-8888",
+                        email: "raudah@email.com",
+                        alamat: "Jl. Flamboyan No.9, Jakarta",
+                    },
+                    {
+                        id: 9,
+                        nama: "Ahmad Sulaiman",
+                        santriId: 9,
+                        telepon: "0829-9999-9999",
+                        email: "sulaiman@email.com",
+                        alamat: "Jl. Bougenville No.4, Bekasi",
+                    },
+                    {
+                        id: 10,
+                        nama: "H. Zainal Abidin",
+                        santriId: 10,
+                        telepon: "0830-0000-0000",
+                        email: "zainal@email.com",
+                        alamat: "Jl. Sakura No.18, Bogor",
+                    },
+                    {
+                        id: 11,
+                        nama: "Hj. Mursyidah",
+                        santriId: 11,
+                        telepon: "0831-1111-1111",
+                        email: "mursyidah@email.com",
+                        alamat: "Jl. Ros No.6, Tangerang",
+                    },
+                    {
+                        id: 12,
+                        nama: "Mustafa Kamal",
+                        santriId: 12,
+                        telepon: "0832-2222-2222",
+                        email: "mustafa@email.com",
+                        alamat: "Jl. Lavender No.11, Depok",
+                    },
+                ],
+                pengumuman: [
+                    {
+                        id: 1,
+                        judul: "Ujian Akhir Semester Genap 2024/2025",
+                        isi: "Ujian Akhir Semester akan dilaksanakan pada tanggal 15-25 Juni 2025. Semua santri wajib mempersiapkan hafalan sesuai target yang ditentukan.",
+                        tanggal: "2025-05-20",
+                        prioritas: "tinggi",
+                        penulis: "Kepala Pesantren",
+                    },
+                    {
+                        id: 2,
+                        judul: "Peringatan Isra Miraj Nabi Muhammad SAW",
+                        isi: "Acara peringatan Isra Miraj akan diadakan di Masjid Darul Quran pada tanggal 27 Rajab 1446 H. Seluruh warga pesantren wajib hadir.",
+                        tanggal: "2025-05-15",
+                        prioritas: "sedang",
+                        penulis: "Bidang Kesantrian",
+                    },
+                    {
+                        id: 3,
+                        judul: "Jadwal Ziyadah Bulan Ramadhan",
+                        isi: "Selama bulan Ramadhan, jadwal ziyadah akan disesuaikan. Sesi ziyadah pagi pukul 08:00-10:00, sore pukul 15:00-17:00.",
+                        tanggal: "2025-03-01",
+                        prioritas: "tinggi",
+                        penulis: "Bidang Tahfidz",
+                    },
+                    {
+                        id: 4,
+                        judul: "Penerimaan Santri Baru 2025/2026",
+                        isi: "Pendaftaran santri baru telah dibuka. Formulir dapat diambil di kantor sekretariat atau diunduh melalui website resmi.",
+                        tanggal: "2025-04-01",
+                        prioritas: "sedang",
+                        penulis: "Bidang Penerimaan",
+                    },
+                    {
+                        id: 5,
+                        judul: "Kegiatan Muhadharah Mingguan",
+                        isi: "Muhadharah mingguan setiap Sabtu pagi setelah Subuh. Setiap kelas wajib menyiapkan perwakilan.",
+                        tanggal: "2025-05-10",
+                        prioritas: "rendah",
+                        penulis: "Bidang Kesantrian",
+                    },
+                ],
+                kegiatan: [
+                    {
+                        hari: "Senin",
+                        items: [
+                            {
+                                waktu: "04:30",
+                                kegiatan: "Shalat Subuh berjamaah",
+                                kategori: "ibadah",
+                            },
+                            {
+                                waktu: "05:30",
+                                kegiatan: "Halaqah Tahsin",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "07:00",
+                                kegiatan: "Sarapan",
+                                kategori: "lainnya",
+                            },
+                            {
+                                waktu: "08:00",
+                                kegiatan: "Ziyadah Hafalan",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "10:00",
+                                kegiatan: "Muraja'ah",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "12:00",
+                                kegiatan: "Shalat Dzuhur berjamaah",
+                                kategori: "ibadah",
+                            },
+                            {
+                                waktu: "15:00",
+                                kegiatan: "Shalat Ashar berjamaah",
+                                kategori: "ibadah",
+                            },
+                            {
+                                waktu: "16:00",
+                                kegiatan: "Pelajaran Diniyyah",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "18:00",
+                                kegiatan: "Shalat Maghrib berjamaah",
+                                kategori: "ibadah",
+                            },
+                            {
+                                waktu: "19:00",
+                                kegiatan: "Ziyadah Malam",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "20:00",
+                                kegiatan: "Shalat Isya berjamaah",
+                                kategori: "ibadah",
+                            },
+                        ],
+                    },
+                    {
+                        hari: "Selasa",
+                        items: [
+                            {
+                                waktu: "04:30",
+                                kegiatan: "Shalat Subuh berjamaah",
+                                kategori: "ibadah",
+                            },
+                            {
+                                waktu: "05:30",
+                                kegiatan: "Halaqah Tahfidz",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "07:00",
+                                kegiatan: "Sarapan",
+                                kategori: "lainnya",
+                            },
+                            {
+                                waktu: "08:00",
+                                kegiatan: "Muraja'ah Kubra",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "10:00",
+                                kegiatan: "Pelajaran Umum",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "12:00",
+                                kegiatan: "Shalat Dzuhur berjamaah",
+                                kategori: "ibadah",
+                            },
+                            {
+                                waktu: "15:00",
+                                kegiatan: "Shalat Ashar berjamaah",
+                                kategori: "ibadah",
+                            },
+                            {
+                                waktu: "16:00",
+                                kegiatan: "Olahraga",
+                                kategori: "lainnya",
+                            },
+                            {
+                                waktu: "18:00",
+                                kegiatan: "Shalat Maghrib berjamaah",
+                                kategori: "ibadah",
+                            },
+                            {
+                                waktu: "19:30",
+                                kegiatan: "Ziyadah Hafalan",
+                                kategori: "akademik",
+                            },
+                            {
+                                waktu: "20:00",
+                                kegiatan: "Shalat Isya berjamaah",
+                                kategori: "ibadah",
+                            },
+                        ],
+                    },
+                ],
+                notifikasi: [
+                    {
+                        id: 1,
+                        teks: "Ahmad Fauzan menyelesaikan Juz 18",
+                        waktu: "2 jam lalu",
+                        dibaca: false,
+                        ikon: "fa-book-quran",
+                        warna: "text-primary-500",
+                    },
+                    {
+                        id: 2,
+                        teks: "Pengumuman UAS telah dipublikasikan",
+                        waktu: "5 jam lalu",
+                        dibaca: false,
+                        ikon: "fa-bullhorn",
+                        warna: "text-gold-500",
+                    },
+                    {
+                        id: 3,
+                        teks: "Fatimah Az-Zahra mencapai target 24 Juz",
+                        waktu: "1 hari lalu",
+                        dibaca: false,
+                        ikon: "fa-trophy",
+                        warna: "text-yellow-500",
+                    },
+                    {
+                        id: 4,
+                        teks: "Jadwal ziyadah Ramadhan diperbarui",
+                        waktu: "2 hari lalu",
+                        dibaca: true,
+                        ikon: "fa-calendar",
+                        warna: "text-blue-500",
+                    },
+                ],
+            };
+
+            // Muat data dari localStorage
+            loadData();
+
+            // ============================================================
+            // STATE & UTILITY
+            // ============================================================
+            let state = {
+                currentUser: null,
+                currentRole: "admin",
+                currentPage: "dashboard",
+                chartInstances: {},
+            };
+
+            function showToast(msg, type = "success") {
+                const c = document.getElementById("toastContainer");
+                const col = {
+                    success: "bg-primary-600 text-white",
+                    error: "bg-red-600 text-white",
+                    info: "bg-gold-600 text-white",
+                    warning: "bg-orange-500 text-white",
+                };
+                const ico = {
+                    success: "fa-check-circle",
+                    error: "fa-times-circle",
+                    info: "fa-info-circle",
+                    warning: "fa-exclamation-triangle",
+                };
+                const d = document.createElement("div");
+                d.className = `toast ${col[type]} px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium max-w-sm`;
+                d.innerHTML = `<i class="fas ${ico[type]} flex-shrink-0"></i><span>${msg}</span>`;
+                c.appendChild(d);
+                setTimeout(() => {
+                    d.classList.add("hiding");
+                    setTimeout(() => d.remove(), 300);
+                }, 3500);
+            }
+            function openModal(h) {
+                document.getElementById("modalBody").innerHTML = h;
+                document
+                    .getElementById("modalOverlay")
+                    .classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            }
+            function closeModal() {
+                document.getElementById("modalOverlay").classList.add("hidden");
+                document.body.style.overflow = "";
+            }
+            function getBulan(t) {
+                const b = [
+                    "Januari",
+                    "Februari",
+                    "Maret",
+                    "April",
+                    "Mei",
+                    "Juni",
+                    "Juli",
+                    "Agustus",
+                    "September",
+                    "Oktober",
+                    "November",
+                    "Desember",
+                ];
+                const d = new Date(t);
+                return `${d.getDate()} ${b[d.getMonth()]} ${d.getFullYear()}`;
+            }
+
+            // ============================================================
+            // LOGIN
+            // ============================================================
+            let selectedRole = "admin";
+            function selectRole(r) {
+                selectedRole = r;
+                document.querySelectorAll(".role-btn").forEach((b) => {
+                    b.classList.remove(
+                        "active-role",
+                        "bg-gold-500/30",
+                        "border-gold-400",
+                        "text-gold-300",
+                    );
+                    b.classList.add(
+                        "bg-white/5",
+                        "border-white/10",
+                        "text-white/60",
+                    );
+                });
+                document
+                    .querySelector(`.role-btn[data-role="${r}"]`)
+                    .classList.add(
+                        "active-role",
+                        "bg-gold-500/30",
+                        "border-gold-400",
+                        "text-gold-300",
+                    );
+                document
+                    .querySelector(`.role-btn[data-role="${r}"]`)
+                    .classList.remove(
+                        "bg-white/5",
+                        "border-white/10",
+                        "text-white/60",
+                    );
+            }
+            function togglePw() {
+                const i = document.getElementById("loginPassword"),
+                    ic = document.getElementById("eyeIcon");
+                if (i.type === "password") {
+                    i.type = "text";
+                    ic.className = "fas fa-eye-slash";
+                } else {
+                    i.type = "password";
+                    ic.className = "fas fa-eye";
+                }
+            }
+            function handleLogin() {
+                const e = document.getElementById("loginEmail").value.trim(),
+                    p = document.getElementById("loginPassword").value.trim();
+                if (!e || !p) {
+                    showToast("Mohon isi username dan kata sandi", "warning");
+                    return;
+                }
+                state.currentRole = selectedRole;
+                const rn = {
+                    admin: "Administrator Pesantren",
+                    guru: "Ustadz Hasan Basri, Lc.",
+                    orangtua: "H. Abdul Fauzi",
+                    santri: "Ahmad Fauzan R.",
+                };
+                state.currentUser = {
+                    nama: rn[selectedRole],
+                    role: selectedRole,
+                };
+                localStorage.setItem(
+                    "tmdq_session",
+                    JSON.stringify({
+                        nama: state.currentUser.nama,
+                        role: selectedRole,
+                    }),
+                );
+                document.getElementById("loginPage").classList.add("hidden");
+                document.getElementById("appPage").classList.remove("hidden");
+                initApp();
+                showToast(`Selamat datang, ${state.currentUser.nama}!`);
+                autoSave();
+            }
+            function handleLogout() {
+                state.currentUser = null;
+                localStorage.removeItem("tmdq_session");
+                document.getElementById("appPage").classList.add("hidden");
+                document.getElementById("loginPage").classList.remove("hidden");
+                Object.values(state.chartInstances).forEach((c) => c.destroy());
+                state.chartInstances = {};
+            }
+            // Cek sesi tersimpan
+            function checkSession() {
+                try {
+                    const s = localStorage.getItem("tmdq_session");
+                    if (s) {
+                        const p = JSON.parse(s);
+                        state.currentRole = p.role;
+                        state.currentUser = { nama: p.nama, role: p.role };
+                        document
+                            .getElementById("loginPage")
+                            .classList.add("hidden");
+                        document
+                            .getElementById("appPage")
+                            .classList.remove("hidden");
+                        return true;
+                    }
+                } catch (e) {}
+                return false;
+            }
+            selectRole("admin");
+
+            // ============================================================
+            // INIT APP
+            // ============================================================
+            function initApp() {
+                renderSidebar();
+                updateUserInfo();
+                updateDate();
+                updateOnlineStatus();
+                navigateTo(
+                    window.location.hash.replace("#", "") || "dashboard",
+                );
+            }
+            function updateUserInfo() {
+                const rl = {
+                    admin: "Admin Pesantren",
+                    guru: "Guru Tahfidz",
+                    orangtua: "Orang Tua",
+                    santri: "Santri",
+                };
+                document.getElementById("userName").textContent =
+                    state.currentUser.nama;
+                document.getElementById("userRole").textContent =
+                    rl[state.currentRole];
+                document.getElementById("userAvatar").textContent =
+                    state.currentUser.nama
+                        .split(" ")
+                        .map((w) => w[0])
+                        .slice(0, 2)
+                        .join("");
+            }
+            function updateDate() {
+                const b = [
+                    "Januari",
+                    "Februari",
+                    "Maret",
+                    "April",
+                    "Mei",
+                    "Juni",
+                    "Juli",
+                    "Agustus",
+                    "September",
+                    "Oktober",
+                    "November",
+                    "Desember",
+                ];
+                const h = [
+                    "Minggu",
+                    "Senin",
+                    "Selasa",
+                    "Rabu",
+                    "Kamis",
+                    "Jumat",
+                    "Sabtu",
+                ];
+                const d = new Date();
+                document.getElementById("currentDate").textContent =
+                    `${h[d.getDay()]}, ${d.getDate()} ${b[d.getMonth()]} ${d.getFullYear()}`;
+            }
+            function toggleSidebar() {
+                document.getElementById("sidebar").classList.toggle("open");
+            }
+            function toggleNotifPanel() {
+                document
+                    .getElementById("notifPanel")
+                    .classList.toggle("hidden");
+                renderNotifList();
+            }
+            function renderNotifList() {
+                document.getElementById("notifList").innerHTML = DATA.notifikasi
+                    .map(
+                        (n) =>
+                            `<div class="px-4 py-3 border-b border-cream-100 hover:bg-cream-50 transition-colors ${n.dibaca ? "opacity-60" : ""}"><div class="flex items-start gap-3"><i class="fas ${n.ikon} ${n.warna} mt-0.5"></i><div class="flex-1 min-w-0"><p class="text-sm text-primary-800">${n.teks}</p><p class="text-xs text-primary-400 mt-1">${n.waktu}</p></div></div></div>`,
+                    )
+                    .join("");
+            }
+            function clearNotifs() {
+                DATA.notifikasi.forEach((n) => (n.dibaca = true));
+                document.getElementById("notifBadge").classList.add("hidden");
+                renderNotifList();
+                showToast("Semua notifikasi ditandai dibaca", "info");
+                autoSave();
+            }
+            document.addEventListener("click", (e) => {
+                const p = document.getElementById("notifPanel");
+                if (
+                    p &&
+                    !p.classList.contains("hidden") &&
+                    !e.target.closest("#notifPanel") &&
+                    !e.target.closest('[aria-label="Notifikasi"]')
+                )
+                    p.classList.add("hidden");
+            });
+
+            // ============================================================
+            // SIDEBAR
+            // ============================================================
+            const menuCfg = {
+                admin: [
+                    {
+                        id: "dashboard",
+                        label: "Dashboard",
+                        icon: "fa-th-large",
+                    },
+                    {
+                        id: "santri",
+                        label: "Data Santri",
+                        icon: "fa-user-graduate",
+                    },
+                    {
+                        id: "guru",
+                        label: "Data Guru",
+                        icon: "fa-chalkboard-teacher",
+                    },
+                    {
+                        id: "orangtua",
+                        label: "Data Orang Tua",
+                        icon: "fa-users",
+                    },
+                    {
+                        id: "hafalan",
+                        label: "Tracking Hafalan",
+                        icon: "fa-book-quran",
+                    },
+                    {
+                        id: "kegiatan",
+                        label: "Jadwal Kegiatan",
+                        icon: "fa-calendar-alt",
+                    },
+                    {
+                        id: "pengumuman",
+                        label: "Pengumuman",
+                        icon: "fa-bullhorn",
+                    },
+                    { id: "laporan", label: "Laporan", icon: "fa-chart-bar" },
+                ],
+                guru: [
+                    {
+                        id: "dashboard",
+                        label: "Dashboard",
+                        icon: "fa-th-large",
+                    },
+                    {
+                        id: "santri",
+                        label: "Santri Saya",
+                        icon: "fa-user-graduate",
+                    },
+                    {
+                        id: "hafalan",
+                        label: "Hafalan Santri",
+                        icon: "fa-book-quran",
+                    },
+                    {
+                        id: "kegiatan",
+                        label: "Jadwal Mengajar",
+                        icon: "fa-calendar-alt",
+                    },
+                    {
+                        id: "pengumuman",
+                        label: "Pengumuman",
+                        icon: "fa-bullhorn",
+                    },
+                ],
+                orangtua: [
+                    {
+                        id: "dashboard",
+                        label: "Dashboard",
+                        icon: "fa-th-large",
+                    },
+                    {
+                        id: "hafalan",
+                        label: "Progress Anak",
+                        icon: "fa-book-quran",
+                    },
+                    {
+                        id: "kegiatan",
+                        label: "Jadwal Kegiatan",
+                        icon: "fa-calendar-alt",
+                    },
+                    {
+                        id: "pengumuman",
+                        label: "Pengumuman",
+                        icon: "fa-bullhorn",
+                    },
+                ],
+                santri: [
+                    {
+                        id: "dashboard",
+                        label: "Dashboard",
+                        icon: "fa-th-large",
+                    },
+                    {
+                        id: "hafalan",
+                        label: "Hafalan Saya",
+                        icon: "fa-book-quran",
+                    },
+                    {
+                        id: "kegiatan",
+                        label: "Jadwal Kegiatan",
+                        icon: "fa-calendar-alt",
+                    },
+                    {
+                        id: "pengumuman",
+                        label: "Pengumuman",
+                        icon: "fa-bullhorn",
+                    },
+                ],
+            };
+            function renderSidebar() {
+                const nav = document.getElementById("sidebarNav");
+                const items = menuCfg[state.currentRole] || [];
+                nav.innerHTML = `<div class="px-3 mb-2"><p class="text-[10px] font-bold text-primary-300 uppercase tracking-wider px-3 mb-1">Menu Utama</p>${items
+                    .slice(0, 4)
+                    .map(
+                        (i) =>
+                            `<button onclick="navigateTo('${i.id}')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-primary-600 ${state.currentPage === i.id ? "active" : ""}" data-page="${i.id}"><i class="fas ${i.icon} w-5 text-center text-primary-400"></i><span>${i.label}</span></button>`,
+                    )
+                    .join("")}</div>${
+                    items.length > 4
+                        ? `<div class="px-3 mt-3"><p class="text-[10px] font-bold text-primary-300 uppercase tracking-wider px-3 mb-1">Lainnya</p>${items
+                              .slice(4)
+                              .map(
+                                  (i) =>
+                                      `<button onclick="navigateTo('${i.id}')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-primary-600 ${state.currentPage === i.id ? "active" : ""}" data-page="${i.id}"><i class="fas ${i.icon} w-5 text-center text-primary-400"></i><span>${i.label}</span></button>`,
+                              )
+                              .join("")}</div>`
+                        : ""
+                }`;
+            }
+            function navigateTo(page) {
+                state.currentPage = page;
+                document.getElementById("sidebar").classList.remove("open");
+                document
+                    .querySelectorAll(".nav-item")
+                    .forEach((n) =>
+                        n.classList.toggle("active", n.dataset.page === page),
+                    );
+                const pt = {
+                    dashboard: "Dashboard",
+                    santri: "Data Santri",
+                    guru: "Data Guru",
+                    orangtua: "Data Orang Tua",
+                    hafalan: "Tracking Hafalan",
+                    kegiatan: "Jadwal Kegiatan",
+                    pengumuman: "Pengumuman",
+                    laporan: "Laporan",
+                };
+                const ps = {
+                    dashboard: "Ringkasan informasi pesantren",
+                    santri: "Kelola data santri tahfidz",
+                    guru: "Kelola data guru tahfidz",
+                    orangtua: "Informasi orang tua santri",
+                    hafalan: "Monitoring hafalan Al-Quran 30 Juz",
+                    kegiatan: "Jadwal kegiatan harian pesantren",
+                    pengumuman: "Informasi dan pengumuman terbaru",
+                    laporan: "Laporan perkembangan pesantren",
+                };
+                document.getElementById("pageTitle").textContent =
+                    pt[page] || page;
+                document.getElementById("pageSubtitle").textContent =
+                    ps[page] || "";
+                Object.values(state.chartInstances).forEach((c) => c.destroy());
+                state.chartInstances = {};
+                const rn = {
+                    dashboard: renderDashboard,
+                    santri: renderSantri,
+                    guru: renderGuru,
+                    orangtua: renderOrangTua,
+                    hafalan: renderHafalan,
+                    kegiatan: renderKegiatan,
+                    pengumuman: renderPengumuman,
+                    laporan: renderLaporan,
+                };
+                if (rn[page]) rn[page]();
+                window.location.hash = page;
+            }
+            window.addEventListener("hashchange", () => {
+                if (state.currentUser) {
+                    const h =
+                        window.location.hash.replace("#", "") || "dashboard";
+                    const v =
+                        menuCfg[state.currentRole]?.map((m) => m.id) || [];
+                    if (v.includes(h)) navigateTo(h);
+                }
+            });
+
+            // ============================================================
+            // HALAMAN DASHBOARD
+            // ============================================================
+            function renderDashboard() {
+                const c = document.getElementById("pageContent");
+                const tA = DATA.santri.filter(
+                        (s) => s.status === "aktif",
+                    ).length,
+                    tG = DATA.guru.length,
+                    tO = DATA.orangTua.length,
+                    avg = (
+                        DATA.santri.reduce((a, s) => a + s.jmlJuz, 0) /
+                        DATA.santri.length
+                    ).toFixed(1);
+                const r = state.currentRole;
+                if (r === "orangtua") {
+                    const s = DATA.santri[0],
+                        g = DATA.guru.find((x) => x.id === s.guruId);
+                    c.innerHTML = `<div class="anim-fiu"><div class="bg-gradient-to-br from-primary-700 via-primary-600 to-primary-800 rounded-2xl p-6 lg:p-8 text-white islamic-pattern mb-6 relative overflow-hidden"><div class="absolute top-0 right-0 w-40 h-40 bg-gold-500/10 rounded-full -translate-y-1/2 translate-x-1/2"></div><div class="relative flex flex-col lg:flex-row items-start lg:items-center gap-6"><div class="w-20 h-20 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-3xl font-bold text-gold-300 border border-white/20">${s.nama
+                        .split(" ")
+                        .map((w) => w[0])
+                        .slice(0, 2)
+                        .join(
+                            "",
+                        )}</div><div class="flex-1"><p class="text-primary-200 text-sm">Progress Hafalan Anak Anda</p><h2 class="font-display text-2xl font-bold mt-1">${s.nama}</h2><p class="text-primary-200 text-sm mt-1">Kelas ${s.kelas} &middot; ${g.nama}</p><div class="mt-4 flex items-center gap-4"><div><p class="text-gold-300 text-3xl font-bold">${s.jmlJuz}</p><p class="text-primary-200 text-xs">Juz Selesai</p></div><div class="h-12 w-px bg-white/20"></div><div><p class="text-gold-300 text-3xl font-bold">${((s.jmlJuz / 30) * 100).toFixed(0)}%</p><p class="text-primary-200 text-xs">Progress</p></div></div></div><div class="w-full lg:w-48"><div class="bg-white/10 rounded-xl p-3 text-center"><p class="text-xs text-primary-200">Target 30 Juz</p><div class="mt-2 bg-white/20 rounded-full h-3 overflow-hidden"><div class="progress-fill bg-gold-400 h-full rounded-full" style="width:${(s.jmlJuz / 30) * 100}%"></div></div><p class="text-xs text-primary-200 mt-1">${s.jmlJuz}/30 Juz</p></div></div></div></div><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 card-hover"><div class="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center mb-3"><i class="fas fa-check-circle text-primary-500"></i></div><p class="text-xs text-primary-400">Hafalan Terakhir</p><p class="text-xl font-bold text-primary-800 mt-1">Juz ${s.jmlJuz}</p></div><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 card-hover"><div class="w-10 h-10 rounded-xl bg-gold-50 flex items-center justify-center mb-3"><i class="fas fa-spinner text-gold-500"></i></div><p class="text-xs text-primary-400">Sedang Dihafal</p><p class="text-xl font-bold text-primary-800 mt-1">Juz ${s.jmlJuz + 1}</p></div><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 card-hover"><div class="w-10 h-10 rounded-xl bg-yellow-50 flex items-center justify-center mb-3"><i class="fas fa-star text-yellow-500"></i></div><p class="text-xs text-primary-400">Rata-rata Nilai</p><p class="text-xl font-bold text-primary-800 mt-1">92.5</p></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200"><h3 class="font-display font-bold text-lg mb-4">Progress Hafalan per Bulan</h3><canvas id="chartOrtuProgress" height="220"></canvas></div><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200"><h3 class="font-display font-bold text-lg mb-4">Peta Hafalan 30 Juz</h3>${miniGrid(s.hafalan)}</div></div></div>`;
+                    createChart(
+                        "ortuProgress",
+                        "line",
+                        {
+                            labels: [
+                                "Jan",
+                                "Feb",
+                                "Mar",
+                                "Apr",
+                                "Mei",
+                                "Jun",
+                                "Jul",
+                                "Agu",
+                                "Sep",
+                                "Okt",
+                                "Nov",
+                                "Des",
+                            ],
+                            datasets: [
+                                {
+                                    label: "Juz",
+                                    data: [
+                                        10, 11, 12, 13, 14, 15, 16, 16, 17, 17,
+                                        18, 18,
+                                    ],
+                                    borderColor: "#1A7A5E",
+                                    backgroundColor: "rgba(26,122,94,0.1)",
+                                    fill: true,
+                                    tension: 0.4,
+                                    pointBackgroundColor: "#C8A44E",
+                                    pointRadius: 4,
+                                },
+                            ],
+                        },
+                        {
+                            responsive: true,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: {
+                                    beginAtZero: false,
+                                    grid: { color: "rgba(0,0,0,0.04)" },
+                                },
+                                x: { grid: { display: false } },
+                            },
+                        },
+                    );
+                    return;
+                }
+                if (r === "santri") {
+                    const s = DATA.santri[0];
+                    c.innerHTML = `<div class="anim-fiu"><div class="bg-gradient-to-br from-primary-700 via-primary-600 to-primary-800 rounded-2xl p-6 lg:p-8 text-white islamic-pattern mb-6 relative overflow-hidden"><div class="absolute top-0 right-0 w-40 h-40 bg-gold-500/10 rounded-full -translate-y-1/2 translate-x-1/2"></div><div class="relative"><p class="text-primary-200 text-sm">Assalamu'alaikum</p><h2 class="font-display text-2xl font-bold mt-1">${s.nama}</h2><p class="text-primary-200 text-sm mt-1">${s.kelas} &middot; NIS: ${s.nis}</p><div class="mt-4 grid grid-cols-3 gap-4 max-w-md"><div><p class="text-gold-300 text-2xl font-bold">${s.jmlJuz}</p><p class="text-primary-200 text-xs">Juz Selesai</p></div><div><p class="text-gold-300 text-2xl font-bold">${30 - s.jmlJuz}</p><p class="text-primary-200 text-xs">Juz Tersisa</p></div><div><p class="text-gold-300 text-2xl font-bold">${((s.jmlJuz / 30) * 100).toFixed(0)}%</p><p class="text-primary-200 text-xs">Progress</p></div></div></div></div><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 mb-6"><h3 class="font-display font-bold text-lg mb-4">Peta Hafalan Saya</h3>${fullGrid(s.hafalan)}</div><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200"><h3 class="font-display font-bold text-lg mb-4">Target Hafalan Bulan Ini</h3><div class="space-y-3"><div class="flex items-center gap-3 p-3 bg-cream-50 rounded-xl"><div class="w-8 h-8 rounded-lg bg-gold-100 flex items-center justify-center text-gold-700 text-sm font-bold">${s.jmlJuz + 1}</div><div class="flex-1"><p class="text-sm font-semibold">Juz ${s.jmlJuz + 1}</p><p class="text-xs text-primary-400">Dalam proses</p></div><span class="text-xs bg-gold-100 text-gold-700 px-2 py-1 rounded-full font-medium">Proses</span></div><div class="flex items-center gap-3 p-3 bg-cream-50 rounded-xl"><div class="w-8 h-8 rounded-lg bg-cream-200 flex items-center justify-center text-primary-500 text-sm font-bold">${s.jmlJuz + 2}</div><div class="flex-1"><p class="text-sm font-semibold">Juz ${s.jmlJuz + 2}</p><p class="text-xs text-primary-400">Akan dihafal</p></div><span class="text-xs bg-cream-200 text-primary-500 px-2 py-1 rounded-full font-medium">Antrian</span></div></div></div></div>`;
+                    return;
+                }
+                // Admin/Guru
+                c.innerHTML = `<div class="anim-fiu"><div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 card-hover anim-fiu d1"><div class="flex items-center justify-between mb-3"><div class="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center"><i class="fas fa-user-graduate text-primary-500"></i></div><span class="text-xs font-semibold text-primary-400 bg-primary-50 px-2 py-0.5 rounded-full">Aktif</span></div><p class="text-3xl font-bold text-primary-800">${tA}</p><p class="text-xs text-primary-400 mt-1">Total Santri</p></div><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 card-hover anim-fiu d2"><div class="flex items-center justify-between mb-3"><div class="w-10 h-10 rounded-xl bg-gold-50 flex items-center justify-center"><i class="fas fa-chalkboard-teacher text-gold-600"></i></div><span class="text-xs font-semibold text-primary-400 bg-gold-50 px-2 py-0.5 rounded-full">Pengajar</span></div><p class="text-3xl font-bold text-primary-800">${tG}</p><p class="text-xs text-primary-400 mt-1">Total Guru</p></div><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 card-hover anim-fiu d3"><div class="flex items-center justify-between mb-3"><div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center"><i class="fas fa-book-quran text-emerald-600"></i></div><span class="text-xs font-semibold text-primary-400 bg-emerald-50 px-2 py-0.5 rounded-full">Rata-rata</span></div><p class="text-3xl font-bold text-primary-800">${avg}</p><p class="text-xs text-primary-400 mt-1">Juz per Santri</p></div><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 card-hover anim-fiu d4"><div class="flex items-center justify-between mb-3"><div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center"><i class="fas fa-users text-rose-500"></i></div><span class="text-xs font-semibold text-primary-400 bg-rose-50 px-2 py-0.5 rounded-full">Terdaftar</span></div><p class="text-3xl font-bold text-primary-800">${tO}</p><p class="text-xs text-primary-400 mt-1">Orang Tua</p></div></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6"><div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-cream-200 anim-fiu d2"><h3 class="font-display font-bold text-lg mb-4">Distribusi Hafalan per Kelas</h3><canvas id="chartDistribusi" height="200"></canvas></div><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 anim-fiu d3"><h3 class="font-display font-bold text-lg mb-4">Pencapaian Target 30 Juz</h3><canvas id="chartTarget" height="200"></canvas><div class="mt-4 space-y-2"><div class="flex items-center gap-2 text-sm"><div class="w-3 h-3 rounded-full bg-primary-500"></div>Selesai 30 Juz</div><div class="flex items-center gap-2 text-sm"><div class="w-3 h-3 rounded-full bg-gold-500"></div>Proses >10 Juz</div><div class="flex items-center gap-2 text-sm"><div class="w-3 h-3 rounded-full bg-cream-300"></div>&lt; 10 Juz</div></div></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 anim-fiu d4"><h3 class="font-display font-bold text-lg mb-4">Top 5 Hafalan Terbanyak</h3><div class="space-y-3">${[
+                    ...DATA.santri,
+                ]
+                    .sort((a, b) => b.jmlJuz - a.jmlJuz)
+                    .slice(0, 5)
+                    .map(
+                        (s, i) =>
+                            `<div class="flex items-center gap-3 p-3 rounded-xl ${i === 0 ? "bg-gold-50 border border-gold-200" : "bg-cream-50"}"><div class="w-8 h-8 rounded-full ${i === 0 ? "bg-gold-500 text-white" : "bg-primary-100 text-primary-700"} flex items-center justify-center text-sm font-bold">${i + 1}</div><div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate">${s.nama}</p><p class="text-xs text-primary-400">${s.kelas}</p></div><div class="text-right"><p class="text-sm font-bold text-primary-700">${s.jmlJuz} Juz</p><div class="w-20 bg-cream-200 rounded-full h-1.5 mt-1"><div class="progress-fill bg-primary-500 h-full rounded-full" style="width:${(s.jmlJuz / 30) * 100}%"></div></div></div></div>`,
+                    )
+                    .join(
+                        "",
+                    )}</div></div><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 anim-fiu d5"><h3 class="font-display font-bold text-lg mb-4">Pengumuman Terbaru</h3><div class="space-y-3">${DATA.pengumuman
+                    .slice(0, 4)
+                    .map((p) => {
+                        const pc = {
+                            tinggi: "bg-red-100 text-red-700",
+                            sedang: "bg-gold-100 text-gold-700",
+                            rendah: "bg-primary-100 text-primary-700",
+                        };
+                        return `<div class="p-3 rounded-xl bg-cream-50 hover:bg-cream-100 transition-colors cursor-pointer" onclick="navigateTo('pengumuman')"><div class="flex items-start gap-3"><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${pc[p.prioritas]}">${p.prioritas}</span><div class="flex-1 min-w-0"><p class="text-sm font-semibold text-primary-800 truncate">${p.judul}</p><p class="text-xs text-primary-400 mt-1">${getBulan(p.tanggal)}</p></div></div></div>`;
+                    })
+                    .join("")}</div></div></div></div>`;
+                const k1 = DATA.santri.filter((s) => s.kelas === "Tahfidz 1"),
+                    k2 = DATA.santri.filter((s) => s.kelas === "Tahfidz 2"),
+                    k3 = DATA.santri.filter((s) => s.kelas === "Tahfidz 3");
+                const avgFn = (a) =>
+                    a.length
+                        ? (
+                              a.reduce((x, s) => x + s.jmlJuz, 0) / a.length
+                          ).toFixed(1)
+                        : 0;
+                createChart(
+                    "distribusi",
+                    "bar",
+                    {
+                        labels: ["Tahfidz 1", "Tahfidz 2", "Tahfidz 3"],
+                        datasets: [
+                            {
+                                label: "Rata-rata Juz",
+                                data: [avgFn(k1), avgFn(k2), avgFn(k3)],
+                                backgroundColor: [
+                                    "rgba(200,164,78,0.7)",
+                                    "rgba(26,122,94,0.7)",
+                                    "rgba(13,75,56,0.7)",
+                                ],
+                                borderRadius: 8,
+                                borderSkipped: false,
+                            },
+                            {
+                                label: "Jumlah Santri",
+                                data: [k1.length, k2.length, k3.length],
+                                backgroundColor: [
+                                    "rgba(200,164,78,0.3)",
+                                    "rgba(26,122,94,0.3)",
+                                    "rgba(13,75,56,0.3)",
+                                ],
+                                borderRadius: 8,
+                                borderSkipped: false,
+                            },
+                        ],
+                    },
+                    {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: { usePointStyle: true, padding: 16 },
+                            },
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: "rgba(0,0,0,0.04)" },
+                            },
+                            x: { grid: { display: false } },
+                        },
+                    },
+                );
+                createChart(
+                    "target",
+                    "doughnut",
+                    {
+                        labels: [
+                            "Selesai 30 Juz",
+                            "Proses >10 Juz",
+                            "< 10 Juz",
+                        ],
+                        datasets: [
+                            {
+                                data: [
+                                    DATA.santri.filter((s) => s.jmlJuz >= 30)
+                                        .length || 2,
+                                    DATA.santri.filter(
+                                        (s) => s.jmlJuz >= 10 && s.jmlJuz < 30,
+                                    ).length || 7,
+                                    DATA.santri.filter((s) => s.jmlJuz < 10)
+                                        .length || 3,
+                                ],
+                                backgroundColor: [
+                                    "#1A7A5E",
+                                    "#C8A44E",
+                                    "#D3C3A8",
+                                ],
+                                borderWidth: 0,
+                                cutout: "72%",
+                            },
+                        ],
+                    },
+                    {
+                        responsive: true,
+                        plugins: { legend: { display: false } },
+                    },
+                );
+            }
+
+            function miniGrid(h) {
+                return `<div class="grid grid-cols-6 gap-1.5">${h.map((x) => `<div class="w-full aspect-square rounded-lg flex items-center justify-center text-xs font-bold ${x.status === "selesai" ? "bg-primary-500 text-white" : x.status === "proses" ? "bg-gold-500 text-white" : "bg-cream-200 text-primary-300"}" title="Juz ${x.juz}: ${x.status}">${x.juz}</div>`).join("")}</div>`;
+            }
+            function fullGrid(h) {
+                return `<div class="grid grid-cols-6 sm:grid-cols-10 gap-2">${h.map((x) => `<div onclick="showJuz(${x.juz},'${x.status}',${x.nilai || 0})" class="juz-cell ${x.status === "selesai" ? "selesai" : x.status === "proses" ? "proses" : "belum"} aspect-square rounded-xl flex flex-col items-center justify-center text-sm font-bold" title="Juz ${x.juz}">${x.juz}</div>`).join("")}</div><div class="flex items-center gap-4 mt-4 text-sm"><div class="flex items-center gap-2"><div class="w-4 h-4 rounded bg-primary-500"></div>Selesai</div><div class="flex items-center gap-2"><div class="w-4 h-4 rounded bg-gold-500"></div>Dalam Proses</div><div class="flex items-center gap-2"><div class="w-4 h-4 rounded bg-cream-200"></div>Belum</div></div>`;
+            }
+            function showJuz(j, s, n) {
+                const sl = {
+                    selesai: "Selesai Dihafal",
+                    proses: "Sedang Dihafal",
+                    belum: "Belum Dimulai",
+                };
+                openModal(
+                    `<div class="p-6"><div class="flex items-center justify-between mb-4"><h3 class="font-display text-xl font-bold">Juz ${j}</h3><button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-cream-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><div class="p-4 rounded-xl ${s === "selesai" ? "bg-primary-50 border border-primary-200" : s === "proses" ? "bg-gold-50 border border-gold-200" : "bg-cream-50 border border-cream-200"}"><p class="text-sm font-medium ${s === "selesai" ? "text-primary-700" : s === "proses" ? "text-gold-700" : "text-primary-400"}"><i class="fas ${s === "selesai" ? "fa-check-circle" : s === "proses" ? "fa-spinner fa-spin" : "fa-circle"} mr-2"></i>${sl[s]}</p>${s === "selesai" ? `<p class="text-2xl font-bold text-primary-800 mt-2">Nilai: ${n}</p>` : ""}</div>${s === "proses" ? `<div class="mt-4"><button onclick="updJuz(${j},'selesai')" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2.5 rounded-xl transition-colors"><i class="fas fa-check mr-2"></i>Tandai Selesai</button></div>` : ""}${s === "belum" ? `<div class="mt-4"><button onclick="updJuz(${j},'proses')" class="w-full bg-gold-500 hover:bg-gold-600 text-white font-semibold py-2.5 rounded-xl transition-colors"><i class="fas fa-play mr-2"></i>Mulai Hafalan</button></div>` : ""}</div>`,
+                );
+            }
+            function updJuz(j, ns) {
+                const s = DATA.santri[0],
+                    x = s.hafalan.find((h) => h.juz === j);
+                if (x) {
+                    x.status = ns;
+                    if (ns === "selesai") {
+                        x.nilai = Math.floor(Math.random() * 10) + 90;
+                        s.jmlJuz = s.hafalan.filter(
+                            (h) => h.status === "selesai",
+                        ).length;
+                    }
+                }
+                closeModal();
+                showToast(`Juz ${j} berhasil diperbarui!`);
+                autoSave();
+                navigateTo(state.currentPage);
+            }
+
+            // Chart helper
+            function createChart(id, type, data, opts) {
+                const ctx = document.getElementById(id)?.getContext("2d");
+                if (ctx)
+                    state.chartInstances[id] = new Chart(ctx, {
+                        type,
+                        data,
+                        options: opts,
+                    });
+            }
+
+            // ============================================================
+            // HALAMAN SANTRI
+            // ============================================================
+            function renderSantri() {
+                const c = document.getElementById("pageContent");
+                const list =
+                    state.currentRole === "guru"
+                        ? DATA.santri.filter((s) => s.guruId === 1)
+                        : DATA.santri;
+                c.innerHTML = `<div class="anim-fiu"><div class="flex flex-col sm:flex-row gap-3 mb-6"><div class="flex-1 relative"><i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-primary-300"></i><input id="searchSantri" type="text" placeholder="Cari santri..." class="w-full pl-11 pr-4 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100" oninput="filterSantri()"></div><select id="filterKelas" class="bg-white border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400" onchange="filterSantri()"><option value="">Semua Kelas</option><option>Tahfidz 1</option><option>Tahfidz 2</option><option>Tahfidz 3</option></select>${state.currentRole === "admin" ? `<button onclick="addSantriModal()" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold px-5 py-2.5 rounded-xl transition-colors flex items-center gap-2 text-sm whitespace-nowrap"><i class="fas fa-plus"></i> Tambah</button>` : ""}</div><div class="bg-white rounded-2xl shadow-sm border border-cream-200 overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="bg-cream-50 border-b border-cream-200"><th class="text-left px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Santri</th><th class="text-left px-5 py-3 font-semibold text-primary-500 text-xs uppercase">NIS</th><th class="text-left px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Kelas</th><th class="text-center px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Hafalan</th><th class="text-center px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Status</th><th class="text-center px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Aksi</th></tr></thead><tbody id="santriTbody">${santriRows(list)}</tbody></table></div></div></div>`;
+            }
+            function santriRows(list) {
+                return list
+                    .map((s) => {
+                        const g = DATA.guru.find((x) => x.id === s.guruId);
+                        return `<tr class="border-b border-cream-100 hover:bg-cream-50 transition-colors sr" data-n="${s.nama.toLowerCase()}" data-k="${s.kelas}"><td class="px-5 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs">${s.nama
+                            .split(" ")
+                            .map((w) => w[0])
+                            .slice(0, 2)
+                            .join(
+                                "",
+                            )}</div><div><p class="font-semibold text-primary-800">${s.nama}</p><p class="text-xs text-primary-400">${g ? g.nama : "-"}</p></div></div></td><td class="px-5 py-3 text-primary-500 font-mono text-xs">${s.nis}</td><td class="px-5 py-3"><span class="bg-primary-50 text-primary-700 px-2 py-0.5 rounded-full text-xs font-medium">${s.kelas}</span></td><td class="px-5 py-3 text-center"><span class="font-bold text-primary-700">${s.jmlJuz}</span><span class="text-primary-400">/30</span><div class="w-16 mx-auto bg-cream-200 rounded-full h-1 mt-1"><div class="bg-primary-500 h-full rounded-full" style="width:${(s.jmlJuz / 30) * 100}%"></div></div></td><td class="px-5 py-3 text-center"><span class="${s.status === "aktif" ? "bg-emerald-100 text-emerald-700" : "bg-orange-100 text-orange-700"} px-2 py-0.5 rounded-full text-xs font-medium">${s.status === "aktif" ? "Aktif" : "Cuti"}</span></td><td class="px-5 py-3 text-center"><button onclick="viewSantri(${s.id})" class="text-primary-400 hover:text-primary-700" title="Detail"><i class="fas fa-eye"></i></button>${state.currentRole === "admin" ? `<button onclick="editSantri(${s.id})" class="text-gold-500 hover:text-gold-700 ml-2" title="Edit"><i class="fas fa-pen"></i></button>` : ""}</td></tr>`;
+                    })
+                    .join("");
+            }
+            function filterSantri() {
+                const s = document
+                        .getElementById("searchSantri")
+                        .value.toLowerCase(),
+                    k = document.getElementById("filterKelas").value;
+                document.querySelectorAll(".sr").forEach((r) => {
+                    r.style.display =
+                        r.dataset.n.includes(s) && (!k || r.dataset.k === k)
+                            ? ""
+                            : "none";
+                });
+            }
+            function viewSantri(id) {
+                const s = DATA.santri.find((x) => x.id === id);
+                if (!s) return;
+                const g = DATA.guru.find((x) => x.id === s.guruId),
+                    o = DATA.orangTua.find((x) => x.santriId === s.id);
+                openModal(
+                    `<div class="p-6"><div class="flex items-center justify-between mb-5"><h3 class="font-display text-xl font-bold">Detail Santri</h3><button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-cream-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><div class="flex items-center gap-4 mb-5"><div class="w-16 h-16 rounded-2xl bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xl">${s.nama
+                        .split(" ")
+                        .map((w) => w[0])
+                        .slice(0, 2)
+                        .join(
+                            "",
+                        )}</div><div><h4 class="font-semibold text-lg text-primary-800">${s.nama}</h4><p class="text-sm text-primary-400">${s.nis} &middot; ${s.kelas}</p></div></div><div class="grid grid-cols-2 gap-3 mb-5"><div class="bg-cream-50 rounded-xl p-3"><p class="text-xs text-primary-400">Jenjang</p><p class="font-semibold text-sm">${s.jenjang}</p></div><div class="bg-cream-50 rounded-xl p-3"><p class="text-xs text-primary-400">Tanggal Masuk</p><p class="font-semibold text-sm">${getBulan(s.tanggalMasuk)}</p></div><div class="bg-cream-50 rounded-xl p-3"><p class="text-xs text-primary-400">Guru Tahfidz</p><p class="font-semibold text-sm">${g ? g.nama : "-"}</p></div><div class="bg-cream-50 rounded-xl p-3"><p class="text-xs text-primary-400">Orang Tua</p><p class="font-semibold text-sm">${o ? o.nama : "-"}</p></div></div><div class="mb-5"><div class="flex items-center justify-between mb-2"><p class="text-sm font-semibold">Progress Hafalan</p><p class="text-sm font-bold text-primary-600">${s.jmlJuz}/30 Juz</p></div><div class="bg-cream-200 rounded-full h-3 overflow-hidden"><div class="progress-fill bg-primary-500 h-full rounded-full" style="width:${(s.jmlJuz / 30) * 100}%"></div></div></div><div><p class="text-sm font-semibold mb-2">Peta Hafalan</p><div class="grid grid-cols-10 gap-1">${s.hafalan.map((h) => `<div class="aspect-square rounded text-[10px] font-bold flex items-center justify-center ${h.status === "selesai" ? "bg-primary-500 text-white" : h.status === "proses" ? "bg-gold-500 text-white" : "bg-cream-200 text-primary-300"}">${h.juz}</div>`).join("")}</div></div></div>`,
+                );
+            }
+            function addSantriModal() {
+                openModal(
+                    `<div class="p-6"><div class="flex items-center justify-between mb-5"><h3 class="font-display text-xl font-bold">Tambah Santri</h3><button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-cream-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><form onsubmit="addSantri(event)" class="space-y-4"><div><label class="block text-sm font-medium text-primary-600 mb-1">Nama</label><input id="aNama" required class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100"></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-sm font-medium text-primary-600 mb-1">Kelas</label><select id="aKelas" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"><option>Tahfidz 1</option><option>Tahfidz 2</option><option>Tahfidz 3</option></select></div><div><label class="block text-sm font-medium text-primary-600 mb-1">Jenjang</label><select id="aJenjang" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"><option>Tsanawiyah</option><option>Aliyah</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-sm font-medium text-primary-600 mb-1">Guru</label><select id="aGuru" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400">${DATA.guru.map((g) => `<option value="${g.id}">${g.nama}</option>`).join("")}</select></div><div><label class="block text-sm font-medium text-primary-600 mb-1">Juz</label><input id="aJuz" type="number" min="0" max="30" value="0" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"></div></div><button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-xl transition-colors">Simpan</button></form></div>`,
+                );
+            }
+            function addSantri(e) {
+                e.preventDefault();
+                const n = document.getElementById("aNama").value.trim(),
+                    j = parseInt(document.getElementById("aJuz").value) || 0;
+                DATA.santri.push({
+                    id: Math.max(...DATA.santri.map((s) => s.id)) + 1,
+                    nama: n,
+                    kelas: document.getElementById("aKelas").value,
+                    jmlJuz: j,
+                    guruId: parseInt(document.getElementById("aGuru").value),
+                    ortuId: DATA.santri.length + 1,
+                    status: "aktif",
+                    nis: `TMDQ-2024-${String(DATA.santri.length + 1).padStart(3, "0")}`,
+                    tanggalMasuk: new Date().toISOString().slice(0, 10),
+                    jenjang: document.getElementById("aJenjang").value,
+                    hafalan: genHafalan(j),
+                });
+                closeModal();
+                showToast(`${n} berhasil ditambahkan!`);
+                autoSave();
+                navigateTo("santri");
+            }
+            function editSantri(id) {
+                const s = DATA.santri.find((x) => x.id === id);
+                if (!s) return;
+                openModal(
+                    `<div class="p-6"><div class="flex items-center justify-between mb-5"><h3 class="font-display text-xl font-bold">Edit Santri</h3><button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-cream-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><form onsubmit="saveSantri(event,${id})" class="space-y-4"><div><label class="block text-sm font-medium text-primary-600 mb-1">Nama</label><input id="eNama" required value="${s.nama}" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-sm font-medium text-primary-600 mb-1">Kelas</label><select id="eKelas" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"><option ${s.kelas === "Tahfidz 1" ? "selected" : ""}>Tahfidz 1</option><option ${s.kelas === "Tahfidz 2" ? "selected" : ""}>Tahfidz 2</option><option ${s.kelas === "Tahfidz 3" ? "selected" : ""}>Tahfidz 3</option></select></div><div><label class="block text-sm font-medium text-primary-600 mb-1">Status</label><select id="eStatus" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"><option ${s.status === "aktif" ? "selected" : ""}>aktif</option><option ${s.status === "cuti" ? "selected" : ""}>cuti</option></select></div></div><button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-xl transition-colors">Simpan</button></form></div>`,
+                );
+            }
+            function saveSantri(e, id) {
+                e.preventDefault();
+                const s = DATA.santri.find((x) => x.id === id);
+                if (!s) return;
+                s.nama = document.getElementById("eNama").value.trim();
+                s.kelas = document.getElementById("eKelas").value;
+                s.status = document.getElementById("eStatus").value;
+                closeModal();
+                showToast(`Data ${s.nama} diperbarui!`);
+                autoSave();
+                navigateTo("santri");
+            }
+
+            // ============================================================
+            // HALAMAN GURU
+            // ============================================================
+            function renderGuru() {
+                const c = document.getElementById("pageContent");
+                c.innerHTML = `<div class="anim-fiu">${state.currentRole === "admin" ? `<div class="flex justify-end mb-4"><button onclick="addGuruModal()" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold px-5 py-2.5 rounded-xl transition-colors flex items-center gap-2 text-sm"><i class="fas fa-plus"></i> Tambah Guru</button></div>` : ""}<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${DATA.guru
+                    .map((g, i) => {
+                        const sg = DATA.santri.filter((s) => s.guruId === g.id),
+                            avg = sg.length
+                                ? (
+                                      sg.reduce((a, s) => a + s.jmlJuz, 0) /
+                                      sg.length
+                                  ).toFixed(1)
+                                : 0;
+                        return `<div class="bg-white rounded-2xl shadow-sm border border-cream-200 card-hover anim-fiu d${i + 1} overflow-hidden"><div class="h-2 bg-gradient-to-r from-primary-600 to-gold-500"></div><div class="p-5"><div class="flex items-center gap-4 mb-4"><div class="w-14 h-14 rounded-2xl bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-lg border-2 border-primary-200">${g.foto}</div><div class="flex-1 min-w-0"><h4 class="font-semibold text-primary-800 truncate">${g.nama}</h4><p class="text-xs text-primary-400">Wali Kelas ${g.kelasWali}</p></div></div><div class="grid grid-cols-2 gap-3 mb-4"><div class="bg-cream-50 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-primary-700">${sg.length}</p><p class="text-[10px] text-primary-400 uppercase">Santri</p></div><div class="bg-cream-50 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-gold-600">${avg}</p><p class="text-[10px] text-primary-400 uppercase">Rata-rata</p></div></div><div class="space-y-2 text-sm"><div class="flex items-center gap-2 text-primary-500"><i class="fas fa-book w-4 text-center text-primary-300"></i>${g.spesialisasi}</div><div class="flex items-center gap-2 text-primary-500"><i class="fas fa-phone w-4 text-center text-primary-300"></i>${g.telepon}</div><div class="flex items-center gap-2 text-primary-500"><i class="fas fa-envelope w-4 text-center text-primary-300"></i>${g.email}</div></div><button onclick="viewGuru(${g.id})" class="mt-4 w-full bg-primary-50 hover:bg-primary-100 text-primary-700 font-medium py-2 rounded-xl transition-colors text-sm">Detail</button></div></div>`;
+                    })
+                    .join("")}</div></div>`;
+            }
+            function viewGuru(id) {
+                const g = DATA.guru.find((x) => x.id === id);
+                if (!g) return;
+                const sg = DATA.santri.filter((s) => s.guruId === g.id);
+                openModal(
+                    `<div class="p-6"><div class="flex items-center justify-between mb-5"><h3 class="font-display text-xl font-bold">Detail Guru</h3><button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-cream-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><div class="flex items-center gap-4 mb-5"><div class="w-16 h-16 rounded-2xl bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xl border-2 border-primary-200">${g.foto}</div><div><h4 class="font-semibold text-lg text-primary-800">${g.nama}</h4><p class="text-sm text-primary-400">Wali Kelas ${g.kelasWali}</p></div></div><div class="space-y-2 text-sm mb-5"><div class="flex items-center gap-2"><i class="fas fa-book w-5 text-primary-300"></i>${g.spesialisasi}</div><div class="flex items-center gap-2"><i class="fas fa-phone w-5 text-primary-300"></i>${g.telepon}</div><div class="flex items-center gap-2"><i class="fas fa-envelope w-5 text-primary-300"></i>${g.email}</div></div><h4 class="font-semibold text-sm mb-3">Santri Bimbingan (${sg.length})</h4><div class="space-y-2 max-h-48 overflow-y-auto">${sg
+                        .map(
+                            (s) =>
+                                `<div class="flex items-center gap-3 p-2 bg-cream-50 rounded-lg"><div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 text-xs font-bold">${s.nama
+                                    .split(" ")
+                                    .map((w) => w[0])
+                                    .slice(0, 2)
+                                    .join(
+                                        "",
+                                    )}</div><div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">${s.nama}</p><p class="text-xs text-primary-400">${s.kelas} &middot; ${s.jmlJuz} Juz</p></div></div>`,
+                        )
+                        .join("")}</div></div>`,
+                );
+            }
+            function addGuruModal() {
+                openModal(
+                    `<div class="p-6"><div class="flex items-center justify-between mb-5"><h3 class="font-display text-xl font-bold">Tambah Guru</h3><button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-cream-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><form onsubmit="addGuru(event)" class="space-y-4"><div><label class="block text-sm font-medium text-primary-600 mb-1">Nama</label><input id="agNama" required class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-sm font-medium text-primary-600 mb-1">Spesialisasi</label><input id="agSpec" required class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400" placeholder="cth: Juz 1-10"></div><div><label class="block text-sm font-medium text-primary-600 mb-1">Kelas Wali</label><select id="agKelas" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"><option>Tahfidz 1</option><option>Tahfidz 2</option><option>Tahfidz 3</option></select></div></div><div><label class="block text-sm font-medium text-primary-600 mb-1">Telepon</label><input id="agTelp" type="tel" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"></div><div><label class="block text-sm font-medium text-primary-600 mb-1">Email</label><input id="agEmail" type="email" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"></div><button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-xl transition-colors">Simpan</button></form></div>`,
+                );
+            }
+            function addGuru(e) {
+                e.preventDefault();
+                const n = document.getElementById("agNama").value.trim();
+                DATA.guru.push({
+                    id: Math.max(...DATA.guru.map((g) => g.id)) + 1,
+                    nama: n,
+                    spesialisasi: document.getElementById("agSpec").value,
+                    telepon: document.getElementById("agTelp").value,
+                    email: document.getElementById("agEmail").value,
+                    foto: n
+                        .split(" ")
+                        .map((w) => w[0])
+                        .slice(0, 3)
+                        .join("")
+                        .toUpperCase(),
+                    kelasWali: document.getElementById("agKelas").value,
+                });
+                closeModal();
+                showToast(`Guru ${n} berhasil ditambahkan!`);
+                autoSave();
+                navigateTo("guru");
+            }
+
+            // ============================================================
+            // HALAMAN ORANG TUA
+            // ============================================================
+            function renderOrangTua() {
+                const c = document.getElementById("pageContent");
+                c.innerHTML = `<div class="anim-fiu"><div class="flex flex-col sm:flex-row gap-3 mb-6"><div class="flex-1 relative"><i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-primary-300"></i><input id="searchOrtu" type="text" placeholder="Cari orang tua..." class="w-full pl-11 pr-4 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100" oninput="filterOrtu()"></div></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="ortuGrid">${DATA.orangTua
+                    .map((o) => {
+                        const s = DATA.santri.find((x) => x.id === o.santriId);
+                        return `<div class="ortu-card bg-white rounded-2xl p-5 shadow-sm border border-cream-200 card-hover" data-n="${o.nama.toLowerCase()}"><div class="flex items-center gap-3 mb-3"><div class="w-11 h-11 rounded-xl bg-gold-50 flex items-center justify-center text-gold-700 font-bold text-sm border border-gold-200">${o.nama
+                            .split(" ")
+                            .filter((w) => w.length > 1)
+                            .map((w) => w[0])
+                            .slice(0, 2)
+                            .join(
+                                "",
+                            )}</div><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-primary-800 truncate">${o.nama}</p><p class="text-xs text-primary-400">Orang tua dari ${s ? s.nama : "-"}</p></div></div><div class="space-y-1.5 text-xs text-primary-500 mb-3"><div class="flex items-center gap-2"><i class="fas fa-phone w-4 text-primary-300"></i>${o.telepon}</div><div class="flex items-center gap-2"><i class="fas fa-envelope w-4 text-primary-300"></i>${o.email}</div><div class="flex items-center gap-2"><i class="fas fa-map-marker-alt w-4 text-primary-300"></i>${o.alamat}</div></div>${s ? `<div class="bg-cream-50 rounded-xl p-3"><div class="flex justify-between items-center mb-1"><span class="text-xs text-primary-400">Hafalan ${s.nama.split(" ")[0]}</span><span class="text-xs font-bold text-primary-700">${s.jmlJuz}/30 Juz</span></div><div class="bg-cream-200 rounded-full h-1.5 overflow-hidden"><div class="bg-primary-500 h-full rounded-full" style="width:${(s.jmlJuz / 30) * 100}%"></div></div></div>` : ""}</div>`;
+                    })
+                    .join("")}</div></div>`;
+            }
+            function filterOrtu() {
+                const s = document
+                    .getElementById("searchOrtu")
+                    .value.toLowerCase();
+                document.querySelectorAll(".ortu-card").forEach((c) => {
+                    c.style.display = c.dataset.n.includes(s) ? "" : "none";
+                });
+            }
+
+            // ============================================================
+            // HALAMAN HAFALAN
+            // ============================================================
+            function renderHafalan() {
+                const c = document.getElementById("pageContent");
+                const r = state.currentRole;
+                const list =
+                    r === "guru"
+                        ? DATA.santri.filter((s) => s.guruId === 1)
+                        : DATA.santri;
+                if (r === "santri" || r === "orangtua") {
+                    const s = DATA.santri[0];
+                    c.innerHTML = `<div class="anim-fiu"><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 mb-6"><div class="flex items-center justify-between mb-4"><h3 class="font-display font-bold text-lg">Peta Hafalan — ${s.nama}</h3><div class="text-right"><p class="text-2xl font-bold text-primary-700">${s.jmlJuz}<span class="text-sm text-primary-400">/30</span></p><p class="text-xs text-primary-400">Juz selesai</p></div></div>${fullGrid(s.hafalan)}</div><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200"><h3 class="font-display font-bold text-lg mb-4">Riwayat Terbaru</h3><div class="space-y-2">${s.hafalan
+                        .filter((h) => h.status === "selesai")
+                        .slice(-5)
+                        .reverse()
+                        .map(
+                            (h) =>
+                                `<div class="flex items-center justify-between p-3 bg-cream-50 rounded-xl"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-primary-500 text-white flex items-center justify-center text-xs font-bold">${h.juz}</div><div><p class="text-sm font-medium">Juz ${h.juz}</p><p class="text-xs text-primary-400">${h.tanggalSelesai ? getBulan(h.tanggalSelesai) : "-"}</p></div></div><span class="text-sm font-bold text-primary-700">${h.nilai}</span></div>`,
+                        )
+                        .join(
+                            "",
+                        )}</div></div><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200"><h3 class="font-display font-bold text-lg mb-4">Nilai Hafalan</h3><canvas id="chartNilai" height="200"></canvas></div></div></div>`;
+                    const selesai = s.hafalan
+                        .filter((h) => h.status === "selesai")
+                        .slice(-10);
+                    createChart(
+                        "nilai",
+                        "bar",
+                        {
+                            labels: selesai.map((h) => `Juz ${h.juz}`),
+                            datasets: [
+                                {
+                                    label: "Nilai",
+                                    data: selesai.map((h) => h.nilai),
+                                    backgroundColor: "rgba(26,122,94,0.7)",
+                                    borderRadius: 6,
+                                    borderSkipped: false,
+                                },
+                            ],
+                        },
+                        {
+                            responsive: true,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: {
+                                    beginAtZero: false,
+                                    min: 70,
+                                    max: 100,
+                                    grid: { color: "rgba(0,0,0,0.04)" },
+                                },
+                                x: { grid: { display: false } },
+                            },
+                        },
+                    );
+                    return;
+                }
+                c.innerHTML = `<div class="anim-fiu"><div class="flex flex-col sm:flex-row gap-3 mb-6"><div class="flex-1 relative"><i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-primary-300"></i><input id="searchHafalan" type="text" placeholder="Cari santri..." class="w-full pl-11 pr-4 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:border-primary-400" oninput="filterHafalan()"></div><select id="filterHK" class="bg-white border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400" onchange="filterHafalan()"><option value="">Semua Kelas</option><option>Tahfidz 1</option><option>Tahfidz 2</option><option>Tahfidz 3</option></select></div><div class="space-y-4">${list
+                    .map(
+                        (s) =>
+                            `<div class="hfi bg-white rounded-2xl p-5 shadow-sm border border-cream-200" data-n="${s.nama.toLowerCase()}" data-k="${s.kelas}"><div class="flex items-center justify-between mb-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs">${s.nama
+                                .split(" ")
+                                .map((w) => w[0])
+                                .slice(0, 2)
+                                .join(
+                                    "",
+                                )}</div><div><p class="font-semibold text-primary-800">${s.nama}</p><p class="text-xs text-primary-400">${s.kelas}</p></div></div><div class="text-right"><p class="text-xl font-bold text-primary-700">${s.jmlJuz}<span class="text-sm text-primary-400">/30</span></p></div></div><div class="bg-cream-200 rounded-full h-2.5 overflow-hidden mb-3"><div class="progress-fill bg-gradient-to-r from-primary-500 to-gold-500 h-full rounded-full" style="width:${(s.jmlJuz / 30) * 100}%"></div></div><div class="grid grid-cols-10 gap-1">${s.hafalan.map((h) => `<div class="aspect-square rounded text-[9px] font-bold flex items-center justify-center ${h.status === "selesai" ? "bg-primary-500 text-white" : h.status === "proses" ? "bg-gold-500 text-white" : "bg-cream-100 text-primary-300"}">${h.juz}</div>`).join("")}</div></div>`,
+                    )
+                    .join("")}</div></div>`;
+            }
+            function filterHafalan() {
+                const s = document
+                        .getElementById("searchHafalan")
+                        .value.toLowerCase(),
+                    k = document.getElementById("filterHK").value;
+                document.querySelectorAll(".hfi").forEach((e) => {
+                    e.style.display =
+                        e.dataset.n.includes(s) && (!k || e.dataset.k === k)
+                            ? ""
+                            : "none";
+                });
+            }
+
+            // ============================================================
+            // KEGIATAN, PENGUMUMAN, LAPORAN
+            // ============================================================
+            function renderKegiatan() {
+                const c = document.getElementById("pageContent");
+                const kc = {
+                    ibadah: "bg-primary-100 text-primary-700 border-primary-200",
+                    akademik: "bg-gold-100 text-gold-700 border-gold-200",
+                    lainnya: "bg-cream-200 text-primary-500 border-cream-300",
+                };
+                const ki = {
+                    ibadah: "fa-mosque",
+                    akademik: "fa-book",
+                    lainnya: "fa-coffee",
+                };
+                c.innerHTML = `<div class="anim-fiu"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6">${DATA.kegiatan.map((h) => `<div class="bg-white rounded-2xl shadow-sm border border-cream-200 overflow-hidden"><div class="bg-gradient-to-r from-primary-700 to-primary-600 px-6 py-4"><h3 class="font-display text-lg font-bold text-white">Hari ${h.hari}</h3><p class="text-primary-200 text-xs">${h.items.length} kegiatan</p></div><div class="p-4 space-y-2">${h.items.map((i) => `<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-cream-50 transition-colors"><div class="min-w-[48px]"><p class="text-sm font-bold text-primary-700">${i.waktu}</p></div><div class="w-px h-8 bg-cream-200"></div><div class="flex-1"><p class="text-sm font-medium text-primary-800">${i.kegiatan}</p></div><span class="text-[10px] font-bold uppercase px-2 py-1 rounded-full border ${kc[i.kategori]}"><i class="fas ${ki[i.kategori]} mr-1"></i>${i.kategori}</span></div>`).join("")}</div></div>`).join("")}</div></div>`;
+            }
+
+            function renderPengumuman() {
+                const c = document.getElementById("pageContent");
+                const ps = {
+                    tinggi: "border-l-4 border-l-red-500",
+                    sedang: "border-l-4 border-l-gold-500",
+                    rendah: "border-l-4 border-l-primary-400",
+                };
+                const pb = {
+                    tinggi: "bg-red-100 text-red-700",
+                    sedang: "bg-gold-100 text-gold-700",
+                    rendah: "bg-primary-100 text-primary-700",
+                };
+                c.innerHTML = `<div class="anim-fiu space-y-4">${DATA.pengumuman.map((p, i) => `<div class="bg-white rounded-2xl shadow-sm border border-cream-200 overflow-hidden ${ps[p.prioritas]} card-hover anim-fiu d${Math.min(i + 1, 5)}"><div class="p-5"><div class="flex items-center gap-2 mb-2"><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${pb[p.prioritas]}">${p.prioritas}</span><span class="text-xs text-primary-400">${getBulan(p.tanggal)}</span></div><h3 class="font-semibold text-primary-800 mb-2">${p.judul}</h3><p class="text-sm text-primary-500 leading-relaxed">${p.isi}</p><p class="text-xs text-primary-400 mt-3"><i class="fas fa-user-pen mr-1"></i>${p.penulis}</p></div></div>`).join("")}${state.currentRole === "admin" ? `<div class="flex justify-center pt-4"><button onclick="addPengModal()" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors flex items-center gap-2 text-sm"><i class="fas fa-plus"></i> Buat Pengumuman</button></div>` : ""}</div>`;
+            }
+            function addPengModal() {
+                openModal(
+                    `<div class="p-6"><div class="flex items-center justify-between mb-5"><h3 class="font-display text-xl font-bold">Buat Pengumuman</h3><button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-cream-100 flex items-center justify-center"><i class="fas fa-times"></i></button></div><form onsubmit="addPeng(event)" class="space-y-4"><div><label class="block text-sm font-medium text-primary-600 mb-1">Judul</label><input id="apJudul" required class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"></div><div><label class="block text-sm font-medium text-primary-600 mb-1">Isi</label><textarea id="apIsi" required rows="4" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400 resize-none"></textarea></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-sm font-medium text-primary-600 mb-1">Prioritas</label><select id="apPri" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"><option>tinggi</option><option>sedang</option><option>rendah</option></select></div><div><label class="block text-sm font-medium text-primary-600 mb-1">Penulis</label><input id="apPen" value="Admin Pesantren" class="w-full border border-cream-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary-400"></div></div><button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-xl transition-colors">Publikasikan</button></form></div>`,
+                );
+            }
+            function addPeng(e) {
+                e.preventDefault();
+                DATA.pengumuman.unshift({
+                    id: Date.now(),
+                    judul: document.getElementById("apJudul").value,
+                    isi: document.getElementById("apIsi").value,
+                    tanggal: new Date().toISOString().slice(0, 10),
+                    prioritas: document.getElementById("apPri").value,
+                    penulis: document.getElementById("apPen").value,
+                });
+                closeModal();
+                showToast("Pengumuman dipublikasikan!");
+                autoSave();
+                navigateTo("pengumuman");
+            }
+
+            function renderLaporan() {
+                const c = document.getElementById("pageContent");
+                const tA = DATA.santri.filter(
+                        (s) => s.status === "aktif",
+                    ).length,
+                    tC = DATA.santri.filter((s) => s.status === "cuti").length,
+                    avg = (
+                        DATA.santri.reduce((a, s) => a + s.jmlJuz, 0) /
+                        DATA.santri.length
+                    ).toFixed(1),
+                    t25 = DATA.santri.filter((s) => s.jmlJuz >= 25).length;
+                c.innerHTML = `<div class="anim-fiu"><div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 text-center anim-fiu d1"><p class="text-3xl font-bold text-primary-700">${tA}</p><p class="text-xs text-primary-400 mt-1">Santri Aktif</p></div><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 text-center anim-fiu d2"><p class="text-3xl font-bold text-gold-600">${avg}</p><p class="text-xs text-primary-400 mt-1">Rata-rata Juz</p></div><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 text-center anim-fiu d3"><p class="text-3xl font-bold text-primary-700">${t25}</p><p class="text-xs text-primary-400 mt-1">Target 25+ Juz</p></div><div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 text-center anim-fiu d4"><p class="text-3xl font-bold text-red-500">${tC}</p><p class="text-xs text-primary-400 mt-1">Santri Cuti</p></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6"><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 anim-fiu d2"><h3 class="font-display font-bold text-lg mb-4">Perbandingan Hafalan per Kelas</h3><canvas id="chartLapKelas" height="220"></canvas></div><div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-200 anim-fiu d3"><h3 class="font-display font-bold text-lg mb-4">Tren Pencapaian Bulanan</h3><canvas id="chartLapTren" height="220"></canvas></div></div><div class="bg-white rounded-2xl shadow-sm border border-cream-200 overflow-hidden anim-fiu d4"><div class="p-5 border-b border-cream-100"><h3 class="font-display font-bold text-lg">Rincian per Kelas</h3></div><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="bg-cream-50 border-b border-cream-200"><th class="text-left px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Kelas</th><th class="text-center px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Santri</th><th class="text-center px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Rata-rata</th><th class="text-center px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Tertinggi</th><th class="text-center px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Terendah</th><th class="text-center px-5 py-3 font-semibold text-primary-500 text-xs uppercase">Wali Kelas</th></tr></thead><tbody>${[
+                    {
+                        k: "Tahfidz 1",
+                        d: DATA.santri.filter((s) => s.kelas === "Tahfidz 1"),
+                    },
+                    {
+                        k: "Tahfidz 2",
+                        d: DATA.santri.filter((s) => s.kelas === "Tahfidz 2"),
+                    },
+                    {
+                        k: "Tahfidz 3",
+                        d: DATA.santri.filter((s) => s.kelas === "Tahfidz 3"),
+                    },
+                ]
+                    .map((x) => {
+                        const a = x.d.length
+                            ? (
+                                  x.d.reduce((r, s) => r + s.jmlJuz, 0) /
+                                  x.d.length
+                              ).toFixed(1)
+                            : 0;
+                        const mx = x.d.length
+                            ? Math.max(...x.d.map((s) => s.jmlJuz))
+                            : 0;
+                        const mn = x.d.length
+                            ? Math.min(...x.d.map((s) => s.jmlJuz))
+                            : 0;
+                        const w = DATA.guru.find((g) => g.kelasWali === x.k);
+                        return `<tr class="border-b border-cream-100 hover:bg-cream-50"><td class="px-5 py-3 font-semibold">${x.k}</td><td class="px-5 py-3 text-center">${x.d.length}</td><td class="px-5 py-3 text-center font-bold text-primary-700">${a}</td><td class="px-5 py-3 text-center">${mx} Juz</td><td class="px-5 py-3 text-center text-primary-400">${mn} Juz</td><td class="px-5 py-3 text-center text-sm">${w ? w.nama : "-"}</td></tr>`;
+                    })
+                    .join(
+                        "",
+                    )}</tbody></table></div></div><div class="flex justify-center mt-6"><button onclick="window.print()" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold px-8 py-3 rounded-xl transition-colors flex items-center gap-2 text-sm"><i class="fas fa-print"></i> Cetak Laporan</button></div></div>`;
+                const avgFn = (a) =>
+                    a.length
+                        ? (
+                              a.reduce((r, s) => r + s.jmlJuz, 0) / a.length
+                          ).toFixed(1)
+                        : 0;
+                const k1 = DATA.santri.filter((s) => s.kelas === "Tahfidz 1"),
+                    k2 = DATA.santri.filter((s) => s.kelas === "Tahfidz 2"),
+                    k3 = DATA.santri.filter((s) => s.kelas === "Tahfidz 3");
+                createChart(
+                    "lapKelas",
+                    "radar",
+                    {
+                        labels: [
+                            "Rata-rata Juz",
+                            "Jumlah Santri",
+                            "Hafalan Tertinggi",
+                        ],
+                        datasets: [
+                            {
+                                label: "Tahfidz 1",
+                                data: [
+                                    avgFn(k1),
+                                    k1.length,
+                                    Math.max(...k1.map((s) => s.jmlJuz), 0),
+                                ],
+                                borderColor: "#C8A44E",
+                                backgroundColor: "rgba(200,164,78,0.15)",
+                                pointBackgroundColor: "#C8A44E",
+                            },
+                            {
+                                label: "Tahfidz 2",
+                                data: [
+                                    avgFn(k2),
+                                    k2.length,
+                                    Math.max(...k2.map((s) => s.jmlJuz), 0),
+                                ],
+                                borderColor: "#1A7A5E",
+                                backgroundColor: "rgba(26,122,94,0.15)",
+                                pointBackgroundColor: "#1A7A5E",
+                            },
+                            {
+                                label: "Tahfidz 3",
+                                data: [
+                                    avgFn(k3),
+                                    k3.length,
+                                    Math.max(...k3.map((s) => s.jmlJuz), 0),
+                                ],
+                                borderColor: "#0D4B38",
+                                backgroundColor: "rgba(13,75,56,0.15)",
+                                pointBackgroundColor: "#0D4B38",
+                            },
+                        ],
+                    },
+                    {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: { usePointStyle: true },
+                            },
+                        },
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                grid: { color: "rgba(0,0,0,0.05)" },
+                            },
+                        },
+                    },
+                );
+                createChart(
+                    "lapTren",
+                    "line",
+                    {
+                        labels: [
+                            "Jan",
+                            "Feb",
+                            "Mar",
+                            "Apr",
+                            "Mei",
+                            "Jun",
+                            "Jul",
+                            "Agu",
+                            "Sep",
+                            "Okt",
+                            "Nov",
+                            "Des",
+                        ],
+                        datasets: [
+                            {
+                                label: "Tahfidz 1",
+                                data: [
+                                    2, 2.5, 3, 3.2, 3.5, 3.8, 4, 4.2, 4.5, 4.8,
+                                    5, 5.2,
+                                ],
+                                borderColor: "#C8A44E",
+                                tension: 0.4,
+                                pointRadius: 3,
+                            },
+                            {
+                                label: "Tahfidz 2",
+                                data: [
+                                    10, 10.5, 11, 11.5, 12, 12.3, 12.8, 13,
+                                    13.5, 13.8, 14, 14.2,
+                                ],
+                                borderColor: "#1A7A5E",
+                                tension: 0.4,
+                                pointRadius: 3,
+                            },
+                            {
+                                label: "Tahfidz 3",
+                                data: [
+                                    18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22,
+                                    22.5, 23, 23.2,
+                                ],
+                                borderColor: "#0D4B38",
+                                tension: 0.4,
+                                pointRadius: 3,
+                            },
+                        ],
+                    },
+                    {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: { usePointStyle: true },
+                            },
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                title: { display: true, text: "Rata-rata Juz" },
+                                grid: { color: "rgba(0,0,0,0.04)" },
+                            },
+                            x: { grid: { display: false } },
+                        },
+                    },
+                );
+            }
+
+            // ============================================================
+            // INISIALISASI SAAT HALAMAN DIMUAT
+            // ============================================================
+            window.addEventListener("DOMContentLoaded", () => {
+                // Hapus splash setelah animasi selesai
+                setTimeout(() => {
+                    const splash = document.getElementById("splashScreen");
+                    if (splash) splash.remove();
+                }, 3500);
+
+                // Cek sesi tersimpan, langsung masuk jika ada
+                if (checkSession()) {
+                    initApp();
+                }
+
+                updateOnlineStatus();
+            });
+
+            // Keyboard: ESC tutup modal
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeModal();
+                    document
+                        .getElementById("notifPanel")
+                        ?.classList.add("hidden");
+                }
+            });
+        </script>
+    </body>
+</html>

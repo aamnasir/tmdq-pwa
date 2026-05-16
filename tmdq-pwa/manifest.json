@@ -1,0 +1,46 @@
+{
+  "name": "Tahfizh Mutiara Darul Quran — Sistem Informasi Terpadu",
+  "short_name": "TMDQ",
+  "description": "Sistem Informasi Terpadu Pesantren Tahfizh Mutiara Darul Quran — Integrasi Santri, Guru, Pesantren, dan Orang Tua",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0D4B38",
+  "background_color": "#021C12",
+  "scope": "./",
+  "lang": "id",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "url": "./index.html#dashboard",
+      "description": "Buka dashboard pesantren"
+    },
+    {
+      "name": "Tracking Hafalan",
+      "url": "./index.html#hafalan",
+      "description": "Monitoring hafalan Al-Quran"
+    }
+  ]
+}
